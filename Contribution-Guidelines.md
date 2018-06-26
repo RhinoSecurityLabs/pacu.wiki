@@ -2,7 +2,7 @@
 
 Used Pacu and found something that could be improved? You're in luck! Contributions to Pacu are greatly appreciated.
 
-Pacu is still in its early stages, and bug reports are essential to improving the project. Please submit it via Pacu's issue tracker.
+Pacu is still in its early stages, and bug reports are essential to improving the project. Please submit it via [Pacu's issue tracker](https://github.com/RhinoSecurityLabs/pacu/issues/new).
 
 If you'd like to help make Pacu itself better than ever by submitting a pull request, read on.
 
