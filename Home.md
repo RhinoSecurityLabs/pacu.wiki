@@ -53,8 +53,6 @@ Included with Pacu are some default modules. Full descriptions can be found [her
 > 
 > **download_ec2_userdata** - Downloads user data from EC2 instances.
 > 
-> **enum_cloudtrails** - Enumerates CloudTrail trails, mainly for other modules.
-> 
 > **enum_ebs_volumes_snapshots** - Enumerates EBS volumes and snapshots and logs any without encryption.
 > 
 > **enum_ec2** - Enumerates a ton of relevant EC2 info.
