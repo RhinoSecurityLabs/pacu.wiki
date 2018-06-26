@@ -33,7 +33,6 @@ $ python pacu.py
 ```
 Note: Upon launching Pacu for the first time, you will be asked to create a new session.
 
-A tutorial can be found [BROKEN](/tutorial/tutorial.md).
 
 ## Usage
 If you are ever stuck, `help` will bring up a list of commands that are available.
