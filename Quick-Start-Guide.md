@@ -1,7 +1,5 @@
 ## Getting Started with Pacu
 
-This section should walk the user through using Pacu for the first time, with screenshots, and demonstrate a few simple attack paths with Pacu.
-
 ## Example Scenarios
 
 Disrupt GuardDuty and CloudTrail monitoring with disrupt_monitoring and then inject a malicious formula into CloudTrail event history with cloudtrail_csv_injection.
