@@ -1,1 +1,2 @@
-Coming soon!
+* A history of every module that has been run and its output is stored under `sessions/[session_name]/cmd_log.txt`.
+* Output from individual modules (such as a file downloaded from an S3 bucket) is stored under `sessions/[session_name]/downloads/`.
