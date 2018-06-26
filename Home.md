@@ -8,7 +8,7 @@
 * [Usage](#usage)
 * [Modules](#modules)
   * [Module Development](#module-development)
-* [Glossary](/glossary.md)
+* [Glossary](Glossary)
 
 ## Description
 Pacu is an AWS exploitation tool that provides tools for performing reconnaissance, automated exploitation of vulnerabilities, persistence, and log disruption.  
