@@ -1,6 +1,6 @@
 # Usage
 
-This page is intended to explain how Pacu works in depth and detail, for advanced users and the curious.
+This page is intended to explain how Pacu works in detail, for advanced users.
 
 ## Interacting with modules
 
@@ -15,5 +15,3 @@ This page is intended to explain how Pacu works in depth and detail, for advance
 By default, every supported region is used for each module when possible. Supported regions are listed in `modules/service_regions.json`.
 
 You can use `set_regions` to declare a specific set of regions to focus on in the current session.  If you do choose to manually set target regions, Pacu will ignore any regions that are not supplied in that command. For example, if your target only uses AWS in us-east-1 and us-west-2, then you would enter `set_regions us-east-1 us-west-2` and every module from there on out would only target us-east-1 and us-west-2. When listing modules using the `ls` or `list` commands, only modules that are applicable to the regions you set will show up.
-
-## Example Use Cases
