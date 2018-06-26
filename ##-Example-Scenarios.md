@@ -1,0 +1,1 @@
+Describe how you actually go about targeting and exploiting AWS environments using Pacu.
