@@ -62,10 +62,14 @@ File names are downloaded to **core/sessions/{sesion.name}/downloads/s3_dump/s3_
 
 This module will attempt to stop the chosen EC2 instances, store/display the User Data that is already set for each EC2 instance, update it with a shell script (.sh) of your choosing, then start the instances again. The shell script will be executed as root/SYSTEM everytime the specific instances are booted up.
 
+**WARNING:** This module will make changes to the AWS environment.
+
 ### backdoor_ec2_sec_groups
 > **Adds backdoor rules to EC2 security groups.**
 
 This module adds rules to backdoor EC2 security groups. It attempts to open ingress port ranges from an IP of your choice.
+
+**WARNING:** This module will make changes to the AWS environment.
 
 ### cloudtrail_csv_injection
 > **Inject malicious formulas/data into CloudTrail event history.**
@@ -85,10 +89,14 @@ This module downloads the accounts default public and private SSH keys for AWS L
 
 This module creates a trust relationship between one or more user accounts and one or more roles in the account, allowing those users to assume those roles.',
 
+**WARNING:** This module will make changes to the AWS environment.
+
 ### privesc_scan
 > **An IAM privilege escalation path finder and abuser.**
 
 This module will scan for permission misconfigurations to see where privilege escalation will be possible. Available attack paths will be presented to the user and executed on if chosen.\n',
+
+**WARNING:** This module will make changes to the AWS environment.
 
 ***
 
@@ -98,10 +106,14 @@ This module will scan for permission misconfigurations to see where privilege es
 
 This module attempts to add an AWS API key to users in the account. If all users are going to be backdoored, if it has not already been run, this module will run "enum_users_roles_policies_groups" to fetch all of the users in the account.
 
+**WARNING:** This module will make changes to the AWS environment.
+
 ### backdoor_users_password
 > **Adds a password to users without one.**
 
 This module attempts to add a password to users in the account. If all users are going to be backdoored, if it has not already been run, this module will run "enum_users_roles_policies_groups" to fetch all of the users in the account. Passwords can not be added to user accounts that 1) have a password already or 2) have ever had a password, regardless if it has been used before or not. If the module detects that a user already has a password, they will be ignored.
+
+**WARNING:** This module will make changes to the AWS environment.
 
 ***
 
@@ -115,3 +127,5 @@ This module will download the CloudTrail event history for each specified region
 > **Gives the option of disabling or deleting GuardDuty detectors and disabling, deleting, or minimizing CloudTrail trails.**
 
 This module will take enumerated CloudTrail trails and GuardDuty detectors and present you with the option of disabling or deleting each one. For CloudTrail, you also have the option of minimizing it. Minimizing a trail leaves it enabled, but changes all the settings to their very basic level. These changes include: removing the associated SNS topic, disabling global service event logging, disabling multi-regional log collection, disabling log file validation, and removing the associated CloudWatch log group/role. The idea of this is to minimize the amount of logging in the environment without calling dangerous APIs like disable or delete.
+
+**WARNING:** This module will make changes to the AWS environment.
