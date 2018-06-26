@@ -1,5 +1,3 @@
-This page is intended to be a plain-written, easy to follow guide for installing Pacu and resolving installation-related issues.
-
 # Installing Python3
 
 [Python3](https://www.python.org/downloads/)
