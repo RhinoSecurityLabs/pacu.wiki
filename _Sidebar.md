@@ -10,3 +10,5 @@ Data)
   * [Contribution Guidelines](https://github.com/RhinoSecurityLabs/pacu/wiki/Contribution-Guidelines)
   * [Module Development Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Development-Guide)
 * [Warnings and Disclaimers](https://github.com/RhinoSecurityLabs/pacu/wiki/Warnings-and-Disclaimers)
+* [FAQ](https://github.com/RhinoSecurityLabs/pacu/wiki/FAQ)
+
