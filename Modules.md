@@ -12,10 +12,6 @@
 > **Downloads user data from EC2 instances.**
 >
 > EC2 information is downloaded to **core/sessions/[session.name]/downloads/user_data.txt.** **Only** [User Data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html) is obtained from this module. This information is basically a shell script that is provided for the instance to run when the instance is launched. The module contains a dependency on the enum_ec2 module which provides the list of ec2 instances to query against.
-### enum_cloudtrails
-> **Enumerates CloudTrail trails, mainly for other modules.**
->
-> [CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html) is an AWS service that captures log data and saves it to S3 buckets. 
 ### enum_ebs_volumes_snapshots
 > **Enumerates EBS volumes and snapshots and logs any without encryption.**
 >
@@ -60,7 +56,7 @@
 	
 ## Post Exploitation
 ### add_ec2_startup_sh_script
-> Stops and restarts EC2 instances to execute code.
+> Stops and restarts EC2 instances to execute code as the root or SYSTEM user.
 ### backdoor_ec2_sec_groups
 > Adds backdoor rules to EC2 security groups.
 ### cloudtrail_csv_injection
@@ -89,3 +85,5 @@
 ## Logging
 ### dl_cloudtrail_event_history
 > Downloads CloudTrail event history to JSON files.
+### disrupt_monitoring
+> Gives the option of disabling or deleting GuardDuty detectors and disabling, deleting, or minimizing CloudTrail trails.
