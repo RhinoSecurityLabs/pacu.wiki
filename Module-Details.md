@@ -1,5 +1,5 @@
 ## Recon 
-### buckethead_s3_enum
+### s3_enum
 > **Enumerates/bruteforces S3 buckets based on different parameters.**
 
 This module produces bucket name permutations based on a given name and a list of keywords. If bruteforcing, the keyword list is downloaded automatically from RhinoSecurityLabs, otherwise the module can refer to a user-supplied list of keywords. After the bucket name list is created, the combinations are tested and 2 lists of buckets are recorded: buckets that exist, and buckets that are listable. 
