@@ -25,7 +25,7 @@ $ cd Pacu
 $ pip install -r requirements.txt
 ```
 
-More in-depth guide can be found [here](/installation.md).
+More in-depth guide can be found [here](Installation).
 
 ### Getting Started
 ```
@@ -33,7 +33,7 @@ $ python pacu.py
 ```
 Note: Upon launching Pacu for the first time, you will be asked to create a new session.
 
-A tutorial can be found [here](/tutorial/tutorial.md).
+A tutorial can be found [BROKEN](/tutorial/tutorial.md).
 
 ## Usage
 If you are ever stuck, `help` will bring up a list of commands that are available.
