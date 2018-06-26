@@ -21,8 +21,12 @@ If you're looking to contribute to the Pacu project, either directly to the fram
 * [Contribution Guidelines](https://github.com/RhinoSecurityLabs/pacu/wiki/Contribution-Guidelines) lays out some general rules and best-practices relating to coding conventions, git flow, and bug reports to keep in mind when contributing to the Pacu project.
 * The [Module Development Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Development-Guide) is a comprehensive, well-structured, and easy to follow set of guidelines and method references for module developers.
 
-* Important [Warnings and Disclaimers](https://github.com/RhinoSecurityLabs/pacu/wiki/Warnings-and-Disclaimers) to be aware of before you use Pacu.
+## Warnings and Disclaimers
 
-* The [FAQ](https://github.com/RhinoSecurityLabs/pacu/wiki/FAQ) provides simple answers to common questions.
+Important [Warnings and Disclaimers](https://github.com/RhinoSecurityLabs/pacu/wiki/Warnings-and-Disclaimers) to be aware of before you use Pacu.
+
+## FAQ
+
+The [FAQ](https://github.com/RhinoSecurityLabs/pacu/wiki/FAQ) provides simple answers to common questions.
 
   
