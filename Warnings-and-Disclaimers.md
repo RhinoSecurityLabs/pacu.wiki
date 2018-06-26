@@ -2,8 +2,8 @@
 
 ## Modules which make changes to target environments
 
-* These modules make changes to the AWS environment that should ideally be reverted when done working with them:
-  * List of Modules
+* These following modules make changes to the AWS environment that you may want to revert when done working with them (IE:  change security group settings).
+  * 
 
 ## Warnings
 
