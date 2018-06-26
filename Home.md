@@ -1,24 +1,28 @@
 # Pacu
 
-Pacu is an open source, modular AWS exploitation framework, designed for offensive security testing against AWS cloud environments. Created and maintained by Rhino Security Labs, Pacu allows penetration testers to exploit configuration flaws within an AWS account.  Current modules include capabilities for privilege escalation, backdooring of IAM users, code execution on EC2 instances, attacking vulnerable Lambda functions, and much more.
+Pacu is a modular AWS exploitation framework, designed for offensive security testing against  cloud environments. Created and maintained by Rhino Security Labs, Pacu allows penetration testers to exploit configuration flaws within an AWS account, using modules to easily expand its functionality.  Current modules include capabilities for privilege escalation, backdooring of IAM users, code execution on EC2 instances, attacking vulnerable Lambda functions, and much more.
 
 # Navigating the Wiki
 
 ## Getting Started
 
-This is where you want to go if you're looking for more information on how to use Pacu
+This is where you want to go if you're looking for more information on how to use Pacu. 
 
 * The [Quick Start Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Quick-Start-Guide) is intended to be a friendly introduction to using Pacu for the first time, with lots of screenshots and a few demonstrations of simple attack paths.
 * The [Installation](https://github.com/RhinoSecurityLabs/pacu/wiki/Installation) page is a plain-written, easy-to-follow guide for installing Pacu and resolving installation-related issues.
-* [Detailed User Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Detailed-Usage-Guide)
-* [Session Logs and Other Output](https://github.com/RhinoSecurityLabs/pacu/wiki/Session-Logs-and-Other-Output)
-* [Glossary](https://github.com/RhinoSecurityLabs/pacu/wiki/Glossary)
+* In the [Detailed User Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Detailed-Usage-Guide), you will information on Pacu's more advanced features and uses.
+* The [Session Logs and Other Output](https://github.com/RhinoSecurityLabs/pacu/wiki/Session-Logs-and-Other-Output) page provides an easy-to-follow explanation of what Pacu's various logs contain and where to find them.
+* The [Glossary](https://github.com/RhinoSecurityLabs/pacu/wiki/Glossary) provides straightforward definitions for important terms related to Pacu and AWS security in general.
 
 ## Contributing to Pacu
 
-  * [Contribution Guidelines](https://github.com/RhinoSecurityLabs/pacu/wiki/Contribution-Guidelines)
-  * [Module Development Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Development-Guide)
-* [Warnings and Disclaimers](https://github.com/RhinoSecurityLabs/pacu/wiki/Warnings-and-Disclaimers)
-* [FAQ](https://github.com/RhinoSecurityLabs/pacu/wiki/FAQ)
+If you're looking to contribute to the Pacu project, either directly to the framework code or by creating new modules for use by the community, this is where you want to go.
+
+* [Contribution Guidelines](https://github.com/RhinoSecurityLabs/pacu/wiki/Contribution-Guidelines) lays out some general rules and best-practices relating to coding conventions, git flow, and bug reports to keep in mind when contributing to the Pacu project.
+* The [Module Development Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Development-Guide) is a comprehensive, well-structured, and easy to follow set of guidelines and method references for module developers.
+
+* Important [Warnings and Disclaimers](https://github.com/RhinoSecurityLabs/pacu/wiki/Warnings-and-Disclaimers) to be aware of before you use Pacu.
+
+* The [FAQ](https://github.com/RhinoSecurityLabs/pacu/wiki/FAQ) provides simple answers to common questions.
 
   
