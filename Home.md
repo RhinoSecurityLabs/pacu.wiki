@@ -63,7 +63,7 @@ Included with Pacu are some default modules. Full descriptions can be found [her
 > 
 > **enum_glue** - Enumerates Glue connections, crawlers, databases, development endpoints, and jobs.
 > 
-> **enum_monitoring** - Detects monitoring and logging capabilities.
+> **enum_monitoring** - Detects monitoring and logging capabilities in CloudTrail, GuardDuty, and Shield.
 > 
 > **enum_users_roles_policies_groups** - Enumerates users, roles, customer-managed policies, and groups.
 > 
