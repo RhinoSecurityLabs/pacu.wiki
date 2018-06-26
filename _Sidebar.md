@@ -5,7 +5,6 @@
   * [Detailed User Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Detailed-Usage-Guide)
   * [Session Logs and Other Output](https://github.com/RhinoSecurityLabs/pacu/wiki/Session-Logs-and-Other-Output)
   * [Glossary](https://github.com/RhinoSecurityLabs/pacu/wiki/Glossary)
-Data)
 * Contributing to Pacu
   * [Contribution Guidelines](https://github.com/RhinoSecurityLabs/pacu/wiki/Contribution-Guidelines)
   * [Module Development Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Development-Guide)
