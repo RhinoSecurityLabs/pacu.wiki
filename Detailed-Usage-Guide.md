@@ -1,7 +1,5 @@
 # Usage
 
-This page is intended to explain how Pacu works in detail, for advanced users.
-
 ## Interacting with modules
 
 * `ls` or `list` will list the available modules for the regions that were set in the current session.
