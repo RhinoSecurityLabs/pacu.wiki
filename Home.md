@@ -98,7 +98,10 @@ Included with Pacu are some default modules. Full descriptions can be found [her
 ### Logging
 > 
 > **dl_cloudtrail_event_history** - Downloads CloudTrail event history to JSON files.
-  
+
+
+***
+
 ### Module Development
 A key design philosophy for Pacu is the inclusion of modules with a standardized format to allow for simple, but powerful scripts that work well together, but can be customized to fit a developer's needs.
 
