@@ -7,7 +7,6 @@
 2. Change into the Pacu Directory
    
    [[/images/quickstart/02.png|Image of PacuDirectory]]
-   ![Image of Pacu Directory](/images/quickstart/02.png)
 
 3. Install module dependencies with Pip
 	
