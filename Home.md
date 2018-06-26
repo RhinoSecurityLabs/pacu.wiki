@@ -104,11 +104,11 @@ Included with Pacu are some default modules. Full descriptions can be found [her
 ### Module Development
 A key design philosophy for Pacu is the inclusion of modules with a standardized format to allow for simple, but powerful scripts that work well together, but can be customized to fit a developer's needs.
 
-More information on module development can be found [here](module_development.md). 
+More information on module development can be found [here](Module-Development). 
   
 
   
 ## Glossary
-Unfamaliar terms and specific terminology are located [here](/glossary.md).
+Unfamaliar terms and specific terminology are located [here](Glossary).
 
   
