@@ -1,5 +1,7 @@
 # Module Development
 
+This page should be a comprehensive, well-structured, and easy to follow set of guidelines and method references for module development.
+
 * The file at `modules/template.py` is where all module development should stem from. It has examples, comments, and different options that you can use while developming a module for Pacu. This documentation aims to provide more information about the different functions available to you as a developer to make your life easier.
 
 ## Table of Contents
