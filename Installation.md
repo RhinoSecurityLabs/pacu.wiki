@@ -1,5 +1,9 @@
 This page is intended to be a plain-written, easy to follow guide for installing Pacu and resolving installation-related issues.
 
+# Installing Python3
+
+[Python3](https://www.python.org/downloads/)
+
 # Detailed Installation Instructions / Installation without Git
 
 1. Download the source as a zip file from [https://github.com/RhinoSecurityLabs/pacu](https://github.com/RhinoSecurityLabs/pacu), and extract to `./pacu`.
