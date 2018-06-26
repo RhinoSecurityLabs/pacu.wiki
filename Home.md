@@ -36,7 +36,6 @@ Note: Upon launching Pacu for the first time, you will be asked to create a new 
 
 ## Usage
 If you are ever stuck, `help` will bring up a list of commands that are available.
-![Output of help](images/help.png)
 
 #### Useful Commands
 * `list` will list the available modules for the regions that were set in the current session.
