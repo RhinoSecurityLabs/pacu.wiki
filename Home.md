@@ -22,7 +22,7 @@ Pacu is an AWS exploitation tool that provides tools for performing reconnaissan
 ```
 $ git clone https://github.com/RhinoSecurityLabs/pacu
 $ cd Pacu
-$ pip install -r requirements.txt
+$ pip3 install -r requirements.txt
 ```
 
 More in-depth guide can be found [here](Installation).
