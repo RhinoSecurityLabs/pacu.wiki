@@ -5,14 +5,12 @@
 1. Download the source as a zip file from https://github.com/RhinoSecurityLabs/pacu, and extract to ./pacu.
 
 2. Change into the Pacu Directory
-   
-   ![Image of Pacu Directory](images/02.png)
+
 
 3. Install module dependencies with Pip
 	
 	 Type `pip3 install -r requirements.txt` to automatically download any required modules.
 
-   ![Image of Pacu Directory](images/03.png)
 
 4. Start Pacu by running pacu.py
 
@@ -21,13 +19,10 @@
    1. Creation of database. This is done automatically, no user input required.
   
    2. Enter in a session alias to store captured data and command logs.
-      
-	  
-      ![Image of first session launch](images/04.png)
+
   
 5. Pacu shell home
 
-   ![Shell Home](images/05.png)
 
 6. set_keys
    
@@ -38,18 +33,15 @@
    3. Secret Key - Secret key associated with access key. Omitted in image.
    
    4. (Optional) Session Key serves as a temporary access key to access AWS services, it is usually unneeded.
-    
-      ![Image of set_key generation](images/06.png)
+
    
 7. Running Modules
 
    - List of modules can be brought up with 'ls'
-   
-     ![Image of ls_output](images/ls_output.png)
+
    
    - Running enum_ec2
 
-     ![Image of ls_output](images/run_enum_ec2.png)
    
 	
    
