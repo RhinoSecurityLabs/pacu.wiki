@@ -5,12 +5,8 @@
 1. Download the source as a zip file from https://github.com/RhinoSecurityLabs/pacu, and extract to ./pacu.
 
 2. Change into the Pacu Directory
-   
-   ![Image of Pacu Directory]()
 
 3. pip3 install requirements.txt
-
-   ![Image of Pacu Directory](images/pip_comp_short.png)
 
 4. python pacu.py
 
@@ -24,8 +20,6 @@
 
 6. set_keys
    
-   ![Image of set_key generation]()
-   
    1. Key alias
    
    2. Access Key
@@ -38,12 +32,8 @@
 
    - List of modules can be brought up with 'ls'
    
-     ![Image of ls_output](images/ls_output.png)
-   
-   
    - Running enum_ec2
    
-	
 
 ## Example Scenarios
 
