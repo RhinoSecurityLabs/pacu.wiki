@@ -46,7 +46,7 @@ If you are ever stuck, `help` will bring up a list of commands that are availabl
 * `run module_name --regions eu-west-1,us-west-1` will run the specified module against the eu-west-1 and us-west-1 regions (for modules that support the --regions argument)
 
 ## Modules
-Included with Pacu are some default modules. Full descriptions can be found [here](modules.md).
+Included with Pacu are some default modules. Full descriptions can be found [here](Module-Information).
 #### Recon 
 - buckethead_s3_enum
   - Enumerates/bruteforces S3 buckets based on different parameters. 
