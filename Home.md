@@ -25,7 +25,7 @@ $ cd Pacu
 $ pip3 install -r requirements.txt
 ```
 
-More in-depth guide can be found [here](Installation).
+More in-depth guide can be found [here](https://github.com/RhinoSecurityLabs/pacu/wiki/2.-Installation).
 
 ### Getting Started
 ```
@@ -44,7 +44,7 @@ If you are ever stuck, `help` will bring up a list of commands that are availabl
 * `run module_name --regions eu-west-1,us-west-1` will run the specified module against the eu-west-1 and us-west-1 regions (for modules that support the --regions argument)
 
 ## Modules
-Included with Pacu are some default modules. Full descriptions can be found [here](Modules).
+Included with Pacu are some default modules. Full descriptions can be found [here](https://github.com/RhinoSecurityLabs/pacu/wiki/3.-Module-Details).
 ### Recon 
 > 
 > **buckethead_s3_enum** - Enumerates/bruteforces S3 buckets based on different parameters. 
@@ -105,11 +105,11 @@ Included with Pacu are some default modules. Full descriptions can be found [her
 ### Module Development
 A key design philosophy for Pacu is the inclusion of modules with a standardized format to allow for simple, but powerful scripts that work well together, but can be customized to fit a developer's needs.
 
-More information on module development can be found [here](Module-Development). 
+More information on module development can be found [here](https://github.com/RhinoSecurityLabs/pacu/wiki/8.-Module-Development-Guide). 
   
 
   
 ## Glossary
-Unfamaliar terms and specific terminology are located [here](Glossary).
+Unfamaliar terms and specific terminology are located [here](https://github.com/RhinoSecurityLabs/pacu/wiki/6.-Glossary).
 
   
