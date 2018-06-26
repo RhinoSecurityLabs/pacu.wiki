@@ -45,59 +45,59 @@ If you are ever stuck, `help` will bring up a list of commands that are availabl
 
 ## Modules
 Included with Pacu are some default modules. Full descriptions can be found [here](Modules).
-#### Recon 
-- buckethead_s3_enum
-  - Enumerates/bruteforces S3 buckets based on different parameters. 
-- confirm_permissions
-  - Tries to get a confirmed list of permissions for the current user.
-- download_ec2_userdata
-  - Downloads user data from EC2 instances.
-- enum_cloudtrails
-  - Enumerates CloudTrail trails, mainly for other modules.
-- enum_ebs_volumes_snapshots
-  - Enumerates EBS volumes and snapshots and logs any without encryption.
-- enum_ec2
-  - Enumerates a ton of relevant EC2 info.
-- enum_ec2_termination_protection
-  - Collects a list of EC2 instances without termination protection.
-- enum_elb_logging
-  - Collects a list of Elastic Load Balancers without access logging.
-- enum_glue
-  - Enumerates Glue connections, crawlers, databases, development endpoints, and jobs.
-- enum_monitoring
-  - Detects monitoring and logging capabilities.
-- enum_users_roles_policies_groups
-  - Enumerates users, roles, customer-managed policies, and groups.
-- get_credential_report
-  - Generates and downloads an IAM credential report.
-- s3_bucket_dump
-  - Enumerate and dumps files from S3 buckets.
+### Recon 
+> 
+> **buckethead_s3_enum** - Enumerates/bruteforces S3 buckets based on different parameters. 
+> 
+> **confirm_permissions** - Tries to get a confirmed list of permissions for the current user.
+> 
+> **download_ec2_userdata** - Downloads user data from EC2 instances.
+> 
+> **enum_cloudtrails** - Enumerates CloudTrail trails, mainly for other modules.
+> 
+> **enum_ebs_volumes_snapshots** - Enumerates EBS volumes and snapshots and logs any without encryption.
+> 
+> **enum_ec2** - Enumerates a ton of relevant EC2 info.
+> 
+> **enum_ec2_termination_protection** - Collects a list of EC2 instances without termination protection.
+> 
+> **enum_elb_logging** - Collects a list of Elastic Load Balancers without access logging.
+> 
+> **enum_glue** - Enumerates Glue connections, crawlers, databases, development endpoints, and jobs.
+> 
+> **enum_monitoring** - Detects monitoring and logging capabilities.
+> 
+> **enum_users_roles_policies_groups** - Enumerates users, roles, customer-managed policies, and groups.
+> 
+> **get_credential_report** - Generates and downloads an IAM credential report.
+> 
+> **s3_bucket_dump** - Enumerate and dumps files from S3 buckets.
 	
-#### Post Exploitation
-- add_ec2_startup_sh_script
-  - Stops and restarts EC2 instances to execute code.
-- backdoor_ec2_sec_groups
-  - Adds backdoor rules to EC2 security groups.
-- cloudtrail_csv_injection
-  - Inject malicious formulas/data into CloudTrail event history.
-- download_lightsail_ssh_keys
-  - Downloads Lightsails default SSH key pairs.
+### Post Exploitation
+> 
+> **add_ec2_startup_sh_script** - Stops and restarts EC2 instances to execute code.
+> 
+> **backdoor_ec2_sec_groups** - Adds backdoor rules to EC2 security groups.
+> 
+> **cloudtrail_csv_injection** - Inject malicious formulas/data into CloudTrail event history.
+> 
+> **download_lightsail_ssh_keys** - Downloads Lightsails default SSH key pairs.
 
-#### Escalation
-- backdoor_assume_role
-  - Creates assume-role trust relationships between users and roles.
-- privesc_scan
-  - An IAM privilege escalation path finder and abuser.
+### Escalation
+> 
+> **backdoor_assume_role** - Creates assume-role trust relationships between users and roles.
+> 
+> **privesc_scan** - An IAM privilege escalation path finder and abuser.
 
-#### Persistence
-- backdoor_users_keys
-  - Adds API keys to other users.
-- backdoor_users_password
-  - Adds a password to users without one.
+### Persistence
+> 
+> **backdoor_users_keys** - Adds API keys to other users.
+> 
+> **backdoor_users_password** - Adds a password to users without one.
   
-#### Logging
-- dl_cloudtrail_event_history
-  - Downloads CloudTrail event history to JSON files.
+### Logging
+> 
+> **dl_cloudtrail_event_history** - Downloads CloudTrail event history to JSON files.
   
 ### Module Development
 A key design philosophy for Pacu is the inclusion of modules with a standardized format to allow for simple, but powerful scripts that work well together, but can be customized to fit a developer's needs.
