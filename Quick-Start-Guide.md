@@ -1,1 +1,1 @@
-Coming soon!
+This page should walk the user through using Pacu for the first time, with screenshots, and demonstrate a few simple attack paths with Pacu.
