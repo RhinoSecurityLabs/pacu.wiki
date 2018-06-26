@@ -96,6 +96,8 @@ Included with Pacu are some default modules. Full descriptions can be found [her
 ### Logging
 > 
 > **dl_cloudtrail_event_history** - Downloads CloudTrail event history to JSON files.
+> 
+> **disrupt_monitoring** - Gives the option of disabling or deleting GuardDuty detectors and disabling, deleting, or minimizing CloudTrail trails.
 
 
 ***
