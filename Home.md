@@ -11,6 +11,7 @@ This is where you want to go if you're looking for more information on how to us
 * The [Quick Start Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Quick-Start-Guide) is intended to be a friendly introduction to using Pacu for the first time, with lots of screenshots and a few demonstrations of simple attack paths.
 * The [Installation](https://github.com/RhinoSecurityLabs/pacu/wiki/Installation) page is a plain-written, easy-to-follow guide for installing Pacu and resolving installation-related issues.
 * In the [Detailed User Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Detailed-Usage-Guide), you will information on Pacu's more advanced features and uses.
+* The [Module Details](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Details) page is a full listing of all the Modules that come with Pacu, complete with descriptions of what they do.
 * The [Session Logs and Other Output](https://github.com/RhinoSecurityLabs/pacu/wiki/Session-Logs-and-Other-Output) page provides an easy-to-follow explanation of what Pacu's various logs contain and where to find them.
 * The [Glossary](https://github.com/RhinoSecurityLabs/pacu/wiki/Glossary) provides straightforward definitions for important terms related to Pacu and AWS security in general.
 
