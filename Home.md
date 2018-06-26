@@ -73,7 +73,7 @@ Included with Pacu are some default modules. Full descriptions can be found [her
 	
 ### Post Exploitation
 > 
-> **add_ec2_startup_sh_script** - Stops and restarts EC2 instances to execute code.
+> **add_ec2_startup_sh_script** - Stops and restarts EC2 instances to execute code as the root or SYSTEM user.
 > 
 > **backdoor_ec2_sec_groups** - Adds backdoor rules to EC2 security groups.
 > 
