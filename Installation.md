@@ -23,6 +23,7 @@ Pacu is a relatively simple program that requires Python 3 and pip to handle any
 
 1. Download the source as a zip file from [https://github.com/RhinoSecurityLabs/pacu](https://github.com/RhinoSecurityLabs/pacu), and extract to `./pacu`.
 2. Enter the `./pacu` directory (the one with `pacu.py` in it.)
+3. Pacu should now be installed.
 
 ## Update Dependencies
 
