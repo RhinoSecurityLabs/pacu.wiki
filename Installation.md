@@ -1,6 +1,4 @@
-# Installing Pacu
 ## Prerequisites
-
 #### Tools for running Pacu
 - [Python3](https://www.python.org/downloads/)
   - [Linux](https://www.python.org/downloads/source/)
