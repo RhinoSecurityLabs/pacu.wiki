@@ -32,6 +32,11 @@ This module is designed to gather a list of all elastic load balancers and store
 > **Enumerates Glue connections, crawlers, databases, development endpoints, and jobs.**
 
 [Glue](https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html) is an AWS service that builds and manages data warehouses. This module examines Glue for any possible security vulnerabilities. Connection information displays any relevant connection information from Glue to other data sources. [Crawlers](https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html) contain information on the databases they gather raw data from, their schedule, any schema information on the tables they crawl, and especially their targets. [DevEndpoints](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-dev-endpoint.html#aws-glue-api-dev-endpoint-DevEndpoint) contain information on Glue endpoints and their relevant network and authentication information. [Database](https://docs.aws.amazon.com/glue/latest/webapi/API_Database.html) objects are also queried which contain descriptions and where they are located.
+### enum_lambda
+> **Pulls data related to Lambda Functions, source code, aliases, event source mappings, versions, tags, and policies.**
+
+This module gathers information related to Lambda functions including the function name and ARN. Other useful information enumerated includes a link to download the source for each function, aliases, event source mappings, versions, policies, and tags. The --all-versions flag can be set when running this module to pull all function versions instead of just the latest.
+
 ### enum_monitoring
 > **Detects monitoring and logging capabilities.**
 

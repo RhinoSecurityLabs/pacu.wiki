@@ -6,6 +6,28 @@ Pacu is still in its early stages, and bug reports are essential to improving th
 
 If you'd like to help make Pacu itself better than ever by submitting a pull request, read on.
 
+## Git Flow
+**master**
+
+This branch is sacred, and should always have functional and correct code. If you do find any issues on while testing or reviewing the `master` branch, please submit an [issue](https://github.com/RhinoSecurityLabs/pacu/issues/new).
+
+**dev**
+
+Code in the `dev` branch doesn't have to be perfect, but it should be runnable. The `dev` branch is generally where new features or bugfixes are developed and tested, either as direct commits or within feature branches based off of `dev`.
+
+**Feature Branches**
+
+The dividing line between a branch-worthy feature and a direct-to-dev commit is generally a common-sense decision. A substantial feature should have its own branch, where "substantial" means something that involves a lot of code, multiple commits, or a significant amount of testing.
+
+In general, developers are in charge of their own feature branch, and it's inconsiderate to push to another developer's feature branch without talking to them first. Developers self-manage their feature branches and merging is the responsibility of the developer.
+
+**Hotfixes**
+
+If possible, we want to avoid commits directly to master, but sometimes there will have no choice. Breaking bugs and security vulnerabilities good examples of things that need to be patched ASAP. Applying hotfixes should be done very carefully, and should always be verified as functional _before_ the merge.
+
+**A Note on Testing**
+
+No matter what branch code is pushed too, developers are responsible for writing runnable code. If a developer is unable to perform the necessary basic testing by themselves, they should ask for help, and follow up with testers to make sure everything is working. Feature branches are an exception. It is perfectly fine to have non-functional commits for others to review or work on, and it's only the pre-merge commit that should be tested. 
 
 ## Contributing Code
 
