@@ -15,6 +15,7 @@ PacuProxy was built to simplify the process that an attacker needs to go through
 	- [UnauthorizedAccess:IAMUser/UnusualASNCaller](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types.html#unauthorized6)
 	- [UnauthorizedAccess:IAMUser/TorIPCaller](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types.html#unauthorized1)
 	- [Recon:IAMUser/TorIPCaller](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types.html#recon1)
+
 GuardDuty alerts on all kind of suspicious IP activity based on the associated IP address. By proxying AWS traffic through a compromised EC2 instance, GuardDuty/CloudTrail/everything else will see the IP address of the EC2 instance rather than your attacker IP address, so it will not flag any activity.
 
 2. Bypassing IAM policies that use [aws:SourceIp/aws:SourceVpc](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html) restrictions to whitelist access to certain IP addresses/ranges or VPCs.
