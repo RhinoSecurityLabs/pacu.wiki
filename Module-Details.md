@@ -59,6 +59,16 @@ Files are downloaded at **core/sessions/{session.name}/downloads/s3_dump/{bucket
 
 File names are downloaded to **core/sessions/{sesion.name}/downloads/s3_dump/s3_bucket_dump_file_names.txt**
 
+### inspector_report_fetcher
+> **Captures vulnerabilties found when running a preconfigured inspector report**
+
+This module captures findings for reports in regions that support AWS Inspector. The optional argument --download-reports will automatically download any reports found into the session downloads directory under a folder named after the run id of the inspector report.
+
+### enum_codebuild
+> **Enumerates CodeBuild builds and projects while looking for sensitive data**
+
+This module enumerates all CodeBuild builds and projects, with the goal of finding sensitive information in the environment variables associated with each one, like passwords, secrets, or API keys.
+
 ***
 	
 ## Post Exploitation
@@ -86,7 +96,12 @@ This module will attempt to create a CloudTrail trail with a malicious Microsoft
 > **Downloads Lightsails default SSH key pairs.**
 
 This module downloads the accounts default public and private SSH keys for AWS Lightsail.
-***
+
+### sysman_ec2_rce
+> **Tries to execute code as root/SYSTEM on EC2 instances.**
+
+This module tries to execute arbitrary code on EC2 instances as root/SYSTEM using EC2 Systems Manager. To do so, it will first try to enumerate EC2 instances that are running operating systems that have the Systems Manager agent installed by default. Then, it will attempt to find the Systems Manager IAM instance profile, or try to create it if it cannot find it. If successful, it will try to attach it to the instances enumerated earlier. Then it will use EC2 Run Command to execute arbitrary code on the EC2 instances as either root (Linux) or SYSTEM (Windows). If PacuProxy is listening and no command argument is passed in, then by default, this module will execute a PacuProxy stager on the target hosts to get a PacuProxy agent to route commands through/give you shell access. Note: Linux targets will run the command using their default shell (bash/etc.) and Windows hosts will run the command using PowerShell, so be weary of that when trying to run the same command against both operating systems.
+###
 
 ## Escalation
 ### backdoor_assume_role
