@@ -84,6 +84,8 @@ PacuProxy command info:
 
 - `proxy stager win` will generate a Windows style PacuProxy one-liner to run on a compromised host. This command will run in the background of the agent and make a connection back to the PacuProxy listener, allowing you to run shell commands on it.
 
+- `proxy fetch_ec2_keys <agent_id>` attempts to fetch temporary credentials via an EC2 instance's meta-data API, parse them, and set them as the active Pacu session key pair.
+
 ## Requirements
 - An open port for PacuProxy to listen on (it defaults to port 80, but you need to ensure that the port specified is opened on your firewall and public facing).
 - Compromised hosts currently must have Python3 installed to successfully stage them. This is something that needs to be expanded on to allow for different kinds of stagers (PowerShell/Python2/etc), but is not specifically planned for yet.
