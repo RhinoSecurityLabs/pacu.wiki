@@ -57,10 +57,9 @@ PacuProxy command info:
                                             no longer use any proxy (route from the local
                                             host instead)
         shell <agent_id> <command>        Run a shell command on the remote agent
-        stager lin|win                    Generate a PacuProxy stager. The two formats available
-                                            are python one-liners for Linux (lin) or Windows
-                                            (win). The only difference in the payloads is how
-                                            command-line escaping is done for valid syntax.
+        stager sh|ps                      Generate a PacuProxy stager. The "sh" format is
+                                            for *sh shells in Unix (like bash), and the "ps"
+                                            format is for PowerShell on Windows.
 ```
 
 ### Commands
@@ -80,15 +79,15 @@ PacuProxy command info:
 
 - `proxy shell <agent_id> <command>` will run a shell command on a remote agent. Unix agents most often run these commands through `bash` (it can vary though) and Windows hosts will run these commands through `cmd.exe`. *Example:* `proxy shell 0 ls -a` will run `ls -a` on the agent with ID 0. *Example2:* `proxy shell 2 powershell ls` will run PowerShell's command `ls` on the agent with ID 2.
 
-- `proxy stager lin` will generate a Unix/Linux-style PacuProxy Python3 one-liner to run on a compromised host. This command will run in the background of the agent and make a connection back to the PacuProxy listener, allowing you to run shell commands on it or proxy your traffic through it.
+- `proxy stager sh` will generate a Unix/Linux-style (bash) PacuProxy Python one-liner to run on a compromised host. This command will run in the background of the agent and make a connection back to the PacuProxy listener, allowing you to run shell commands on it or proxy your traffic through it.
 
-- `proxy stager win` will generate a Windows style PacuProxy one-liner to run on a compromised host. This command will run in the background of the agent and make a connection back to the PacuProxy listener, allowing you to run shell commands on it.
+- `proxy stager ps` will generate a Windows style (PowerShell) PacuProxy one-liner to run on a compromised host. This command will run in the background of the agent and make a connection back to the PacuProxy listener, allowing you to run shell commands on it.
 
 - `proxy fetch_ec2_keys <agent_id>` attempts to fetch temporary credentials via an EC2 instance's meta-data API, parse them, and set them as the active Pacu session key pair.
 
 ## Requirements
 - An open port for PacuProxy to listen on (it defaults to port 80, but you need to ensure that the port specified is opened on your firewall and public facing).
-- Compromised hosts currently must have Python3 installed to successfully stage them. This is something that needs to be expanded on to allow for different kinds of stagers (PowerShell/Python2/etc), but is not specifically planned for yet.
+- Compromised hosts currently must have Python (version 2 or 3) installed to successfully stage them. This is something that needs to be expanded on to allow for different kinds of stagers (PowerShell-only/etc), but is not specifically planned yet.
 - The rest is covered by the basic Pacu requirements (Python3 on the PacuProxy server/requirements.txt Python libraries/etc).
 
 ## Other Notes
