@@ -2,17 +2,11 @@
 
 # 1. Quick Start Guide
 
-1. Download the source as a zip file from https://github.com/RhinoSecurityLabs/pacu, and extract to ./pacu.
+1. Download the source as a zip file from https://github.com/RhinoSecurityLabs/pacu, and extract to ./pacu or clone from Github.
 
 2. Change into the Pacu Directory
-   
-   [[/images/quickstart/02.png|Image of PacuDirectory]]
 
-3. Install module dependencies with Pip
-	
-	 Type `pip3 install -r requirements.txt` to automatically download any required modules.
-
-   ![Image of Pacu Directory](images/quickstart/03.png)
+3. Run install.sh
 
 4. Start Pacu by running pacu.py
 
