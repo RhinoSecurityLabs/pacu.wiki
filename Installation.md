@@ -28,7 +28,7 @@ Pacu is a relatively simple program that requires Python 3 and pip to handle any
 ## Install Script
 
 1. Navigate to the same directory as `pacu.py`
-2. Enter in the command ./install.sh
+2. Enter in the command `./install.sh`
 
 ## Start Pacu
 
