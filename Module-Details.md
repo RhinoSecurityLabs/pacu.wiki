@@ -37,6 +37,11 @@ This module is designed to gather a list of all elastic load balancers and store
 
 This module gathers information related to Lambda functions including the function name and ARN. Other useful information enumerated includes a link to download the source for each function, aliases, event source mappings, versions, policies, and tags. The --all-versions flag can be set when running this module to pull all function versions instead of just the latest.
 
+### enum_lightsail
+> **Examines Lightsail data fields and automatically enumerates them for all available regions.**
+
+This module gathers information related to Lightsail including active-names, blueprints, bundles, instances, key-pairs, operations, static-ips, disks, disk-snapshots, and load-balancers. By default, all fields are captured, otherwise they can be specified.
+
 ### enum_monitoring
 > **Detects monitoring and logging capabilities.**
 
@@ -142,6 +147,11 @@ This module attempts to add a password to users in the account. If all users are
 > **Downloads CloudTrail event history to JSON files.**
 
 This module will download the CloudTrail event history for each specified region in both JSON format to ./sessions/[current_session_name]/downloads/cloudtrail_[region]_event_history_[timestamp].json.
+
+### dl_cloudwatch_logs
+> **Downloads Cloudwatch logs to CSV files.**
+
+This module will download Cloudwatch logs for logs found in a given time period. ./sessions/[current_session_name]/downloads/cloud_watch_logs/[timestamp]/.
 
 ### disrupt_monitoring
 > **Gives the option of disabling or deleting GuardDuty detectors and disabling, deleting, or minimizing CloudTrail trails.**
