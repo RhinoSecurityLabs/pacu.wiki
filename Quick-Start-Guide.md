@@ -5,7 +5,7 @@
    4. Start Pacu
    5. Set Keys
    6. Running Modules
-2. [Creating AWS Keys](creating-aws-keys)
+2. [Creating AWS Keys](#creating-aws-keys)
    1. IAM User Dashboard
    2. Add User
    3. Enter Information
