@@ -1,55 +1,90 @@
-## Getting Started with Pacu
+# Quick Start Guide
 
-# 1. Quick Start Guide
+## 1. Download the Source
 
-1. Download the source as a zip file from https://github.com/RhinoSecurityLabs/pacu, and extract to ./pacu or clone from Github.
+**Git Install:**
 
-2. Change into the Pacu Directory
+![Git Install](images/quickstart/gitclone.gif)
 
-3. Run install.sh
+## 2. Change into the Pacu Directory
+  ![Pacu Directory](images/quickstart/pacu_dir.png)
 
-4. Start Pacu by running pacu.py
+## 3. Run bash install.sh
 
-   The first time launch Pacu will go through these steps:
-   
-   1. Creation of database. This is done automatically, no user input required.
-  
-   2. Enter in a session alias to store captured data and command logs.
-      
-	  
-      ![Image of first session launch](images/quickstart/04.png)
-  
-5. Pacu shell home
+![Bash Install](images/quickstart/bashinstall.gif)
 
-   ![Shell Home](images/quickstart/05.png)
+## 4. Start Pacu by running pacu.py
 
-6. set_keys
-   
-   1. Key alias - Used internally within Pacu and is associated with a AWS key pair. Has no bearing on AWS permissions.
-   
-   2. Access Key - Generated from an AWS User
-   
-   3. Secret Key - Secret key associated with access key. Omitted in image.
-   
-   4. (Optional) Session Key serves as a temporary access key to access AWS services, it is usually unneeded.
-    
-      ![Image of set_key generation](images/quickstart/06.png)
-   
-7. Running Modules
+![Pacu First Run](images/quickstart/pacu_first_launch.gif)
 
-   - List of modules can be brought up with 'ls'
-   
-     ![Image of ls_output](images/quickstart/07a.png)
-   
-   - Running enum_ec2
+### The first time launch Pacu will go through these steps:
+<img src="images/quickstart/first_run.png" height ="75">
 
-     ![Image of ls_output](images/quickstart/07b.png)
+1. Creation of database. This is done automatically, no user input required.
+
+2. Enter in a session alias to store captured data and command logs.
+    - We will use **TestSession** for the purposes of this guide.
+
+## 5. set_keys
+
+This step will set an AWS keypair to test against. If you do not know how to create AWS keys, click [here](#creating-aws-keys)
+
+1. **Key alias** - Used internally within Pacu and is associated with a AWS key pair. Has no bearing on AWS permissions.
+
+2. **Access Key** - Generated from an AWS User
+
+3. **Secret Key** - Secret key associated with access key. Omitted in image.
+
+4. *(Optional)* **Session Key** serves as a temporary access key to access AWS services.
+
+    ![Image of set_key generation](images/quickstart/set_keys.png)
+	
+
+## 6. Running Modules
+
+- List of modules can be brought up with 'ls'
+
+![Image of ls_output](images/quickstart/07a.png)
+
+- Running enum_ec2
+
+![Image of ls_output](images/quickstart/07b.png)
    
 	
    
-	
+# Creating AWS Keys
 
-## Example Scenarios
+## 1. Go to IAM User Dashboard
+Sign into your AWS account and go to the following page :		 
+
+https://console.aws.amazon.com/iam/home?region=us-east-1#/users
+
+## 2. Click "Add user" Button
+
+![IAM Users](images/quickstart/iam_users.png)
+
+## 3. Enter "User name" and "Access type"
+
+![IAM Landing](images/quickstart/iam_adduser.png)
+
+## 4. Set Permissions
+
+For this guide we will attach a policy directly to our created User.
+
+Enter "EC2Read" to filter out existing, default Policies and check the box next to **AmazonEC2ReadOnly**
+![set permissions](images/quickstart/attach_policy.png)
+
+## 5. Review User Creation
+
+Ensure that your page looks similar to the following image.
+
+![Review User](images/quickstart/review_user.png)
+
+## 6. Confirm User Creation
+
+![Confirm User](images/quickstart/confirm_user.png)
+
+# Example Scenarios
 
 Disrupt GuardDuty and CloudTrail monitoring with disrupt_monitoring and then inject a malicious formula into CloudTrail event history with cloudtrail_csv_injection.
 
