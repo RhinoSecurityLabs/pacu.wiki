@@ -1,3 +1,19 @@
+1. [Quick Start Guide](#quick-start-guide)
+   1. Download the Source
+   2. Change into the Pacu Directory
+   3. Run bash install.sh
+   4. Start Pacu
+   5. Set Keys
+   6. Running Modules
+2. [Creating AWS Keys](creating-aws-keys)
+   1. IAM User Dashboard
+   2. Add User
+   3. Enter Information
+   4. Set Permissions
+   5. Review User Creation
+   6. Confirm User Creation
+3. [Example Scenarios](#example-scenarios)
+
 # Quick Start Guide
 
 ## 1. Download the Source
@@ -64,6 +80,8 @@ https://console.aws.amazon.com/iam/home?region=us-east-1#/users
 ![IAM Users](images/quickstart/iam_users.png)
 
 ## 3. Enter "User name" and "Access type"
+
+The 
 
 ![IAM Landing](images/quickstart/iam_adduser.png)
 
