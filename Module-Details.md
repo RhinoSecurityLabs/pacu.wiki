@@ -1,5 +1,5 @@
 ## Recon 
-### s3_enum
+### s3_finder
 > **Enumerates/bruteforces S3 buckets based on different parameters.**
 
 This module produces bucket name permutations based on a given name and a list of keywords. If bruteforcing, the keyword list is downloaded automatically from RhinoSecurityLabs, otherwise the module can refer to a user-supplied list of keywords. After the bucket name list is created, the combinations are tested and 2 lists of buckets are recorded: buckets that exist, and buckets that are listable. 
@@ -12,6 +12,17 @@ User permissions are obtained from the user, group the user belongs to, attached
 > **Downloads user data from EC2 instances.**
 
 EC2 information is downloaded to **core/sessions/[session.name]/downloads/user_data.txt.** **Only** [User Data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html) is obtained from this module. This information is basically a shell script that is provided for the instance to run when the instance is launched. The module contains a dependency on the enum_ec2 module which provides the list of ec2 instances to query against.
+
+### enum_account
+> **Enumerates data About the account itself**
+
+Determines information about the AWS account itself.
+
+### enum_codebuild
+> **Enumerates CodeBuild builds and projects while looking for sensitive data**
+
+This module enumerates all CodeBuild builds and projects, with the goal of finding sensitive information in the environment variables associated with each one, like passwords, secrets, or API keys.
+
 ### enum_ebs_volumes_snapshots
 > **Enumerates EBS volumes and snapshots and logs any without encryption.**
 
@@ -20,6 +31,7 @@ EC2 information is downloaded to **core/sessions/[session.name]/downloads/user_d
 > **Gather data from EC2 instances**
 
 This module is designed to take a set of user keys and query relevant information to get a better understanding of the network architecture for a target's account. By default, all information is automatically received, but arguments can be passed to filter out specific results. Before any calls to AWS itself are ran, dryruns are performed to ensure that the user has the proper permissions to run the commands rather than failing during the module's execution.
+
 ### enum_ec2_termination_protection
 > **Gather a list of EC2 instances without termination protection.**
 
@@ -46,6 +58,10 @@ This module gathers information related to Lightsail including active-names, blu
 > **Detects monitoring and logging capabilities.**
 
 This module gathers information from AWS [Shield](https://aws.amazon.com/shield/)(DDoS Protection), [CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)(Security Auditing), and [GuardDuty](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html)(Log monitoring). If there is a Shield subscription in place, this module will collect data related to the length of the subscription and any protection limits. Cloud trail data includes relevant information including any S3 buckets where the logs are delivered, and whether the logs are checked for [validation](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html) that they have not been tampered with. Any GuardDuty information would relate to detector IDs and their respective regions where they are active. 
+### enum_spend
+> **Enumerates account spend by service.**
+Displays what services the account uses and how much is spent. Data is pulled from CloudWatch metrics and the AWS/Billing Namespace.
+
 ### enum_users_roles_policies_groups
 > **Enumerates users, roles, customer-managed policies, and groups.**
 
@@ -69,10 +85,6 @@ File names are downloaded to **core/sessions/{sesion.name}/downloads/s3_dump/s3_
 
 This module captures findings for reports in regions that support AWS Inspector. The optional argument --download-reports will automatically download any reports found into the session downloads directory under a folder named after the run id of the inspector report.
 
-### enum_codebuild
-> **Enumerates CodeBuild builds and projects while looking for sensitive data**
-
-This module enumerates all CodeBuild builds and projects, with the goal of finding sensitive information in the environment variables associated with each one, like passwords, secrets, or API keys.
 
 ***
 	
@@ -96,12 +108,23 @@ This module adds rules to backdoor EC2 security groups. It attempts to open ingr
 
 This module will attempt to create a CloudTrail trail with a malicious Microsoft Excel and/or Google Sheets formula as the name as well as try to create an EC2 instance with the formula as the image ID. This is because a failed call won\'t work correctly. The failed events will be logged to CloudTrail\'s "Event history" page, where the past 90 days of API calls are listed. The logs can be exported to a .csv file, which due to the way that CloudTrail displays/exports the "Affected Resources" column, the formula we supply as a payload will attempt to execute. Payloads exist for both Microsoft Excel and Google Sheets. My blog post for this specific module is here: https://rhinosecuritylabs.com/aws/cloud-security-csv-injection-aws-cloudtrail/. Further reading can be found here: https://www.we45.com/2017/02/14/csv-injection-theres-devil-in-the-detail/ and here: http://georgemauer.net/2017/10/07/csv-injection.html
 
+### create_api_gateway_keys
+> **Attempts to create an API gateway key for a (or all) rest APIs that are defined.**
+
+This module automatically creates API keys for every available region. There is an included cleanup feature to remove old "Pacu" keys that are referenced by name.
 
 ### download_lightsail_ssh_keys
 > **Downloads Lightsails default SSH key pairs.**
 
 This module downloads the accounts default public and private SSH keys for AWS Lightsail.
+### generate_lightsail_ssh_keys
+> **Creates SSH keys for available regions in AWS Lightsail.**
 
+This module creates SSH keys that can be used to connect to Lightsail instances. New keys can be created, or a public key file can be passed to import a pre-existing key.
+### generate_temp_lightsail_access
+> **Creates temporary SSH keys for available instances in AWS Lightsail.**
+
+This module creates temporary SSH keys that can be used to connect to Lightsail instances, and downloads them into the session\'s download directory.
 ### sysman_ec2_rce
 > **Tries to execute code as root/SYSTEM on EC2 instances.**
 
