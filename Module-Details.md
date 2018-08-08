@@ -89,8 +89,10 @@ This module will enumerate [WAF](https://aws.amazon.com/waf/). The enumerated da
 ### get_credential_report
 > **Generates and downloads an [IAM credential report](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html#id_credentials_understanding_the_report_format).**
 
-The credential report is produced by AWS/IAM, the report is decoded by the module in a CSV format, and downloaded to the respective **core/sessions/{session.name}/downloads** folder. The fields contained include are user,
-   arn, user password information, mfa status, access_key information, certification information, and more.
+The credential report is produced by AWS/IAM, the report is decoded by the module in a CSV format, and downloaded to the respective **core/sessions/{session.name}/downloads** folder. The fields contained include are user, arn, user password information, mfa status, access_key information, certification information, and more.
+
+**WARNING:** This module will make changes to the AWS environment.
+
 ### s3_bucket_dump
 > **Enumerate and dumps files from S3 buckets.**
 
@@ -133,6 +135,8 @@ This module will attempt to create a CloudTrail trail with a malicious Microsoft
 
 This module automatically creates API keys for every available region. There is an included cleanup feature to remove old "Pacu" keys that are referenced by name.
 
+**WARNING:** This module will make changes to the AWS environment.
+
 ### download_lightsail_ssh_keys
 > **Downloads Lightsails default SSH key pairs.**
 
@@ -141,14 +145,23 @@ This module downloads the accounts default public and private SSH keys for AWS L
 > **Creates SSH keys for available regions in AWS Lightsail.**
 
 This module creates SSH keys that can be used to connect to Lightsail instances. New keys can be created, or a public key file can be passed to import a pre-existing key.
+
+**WARNING:** This module will make changes to the AWS environment.
+
 ### generate_temp_lightsail_access
 > **Creates temporary SSH keys for available instances in AWS Lightsail.**
 
 This module creates temporary SSH keys that can be used to connect to Lightsail instances, and downloads them into the session\'s download directory.
+
+**WARNING:** This module will make changes to the AWS environment.
+
 ### sysman_ec2_rce
 > **Tries to execute code as root/SYSTEM on EC2 instances.**
 
 This module tries to execute arbitrary code on EC2 instances as root/SYSTEM using EC2 Systems Manager. To do so, it will first try to enumerate EC2 instances that are running operating systems that have the Systems Manager agent installed by default. Then, it will attempt to find the Systems Manager IAM instance profile, or try to create it if it cannot find it. If successful, it will try to attach it to the instances enumerated earlier. Then it will use EC2 Run Command to execute arbitrary code on the EC2 instances as either root (Linux) or SYSTEM (Windows). If PacuProxy is listening and no command argument is passed in, then by default, this module will execute a PacuProxy stager on the target hosts to get a PacuProxy agent to route commands through/give you shell access. Note: Linux targets will run the command using their default shell (bash/etc.) and Windows hosts will run the command using PowerShell, so be weary of that when trying to run the same command against both operating systems.
+
+**WARNING:** This module will make changes to the AWS environment.
+
 ###
 
 ## Escalation
