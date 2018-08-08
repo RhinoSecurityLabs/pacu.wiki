@@ -9,6 +9,11 @@ These following modules make changes to the AWS environment that you may want to
   * backdoor_users_password
   * add_ec2_startup_sh_script
   * backdoor_ec2_sec_groups
+  * get_credential_report
+  * create_api_gateway_keys
+  * generate_lightsail_ssh_keys
+  * generate_temp_lightsail_access
+  * sysman_ec2_rce
 
 # Disclaimers
 
