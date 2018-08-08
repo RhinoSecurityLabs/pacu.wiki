@@ -49,6 +49,11 @@ This module is designed to gather a list of all elastic load balancers and store
 
 This module gathers information related to Lambda functions including the function name and ARN. Other useful information enumerated includes a link to download the source for each function, aliases, event source mappings, versions, policies, and tags. The --all-versions flag can be set when running this module to pull all function versions instead of just the latest.
 
+### enum_lateral_movement
+> **Looks for Network Plane lateral movement opportunities.**
+
+Looks for DirectConnect, VPN or VPC Peering to understand where you can go once you compromise an instance inside a VPC.
+
 ### enum_lightsail
 > **Examines Lightsail data fields and automatically enumerates them for all available regions.**
 
@@ -58,14 +63,29 @@ This module gathers information related to Lightsail including active-names, blu
 > **Detects monitoring and logging capabilities.**
 
 This module gathers information from AWS [Shield](https://aws.amazon.com/shield/)(DDoS Protection), [CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)(Security Auditing), and [GuardDuty](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html)(Log monitoring). If there is a Shield subscription in place, this module will collect data related to the length of the subscription and any protection limits. Cloud trail data includes relevant information including any S3 buckets where the logs are delivered, and whether the logs are checked for [validation](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html) that they have not been tampered with. Any GuardDuty information would relate to detector IDs and their respective regions where they are active. 
+
+### enum_permissions_bruteforce
+> **Enumerates permissions using brute force**
+
+This module will automatically run through all possible API calls in order to enumerate permissions without the use of IAM permissions.
+
 ### enum_spend
 > **Enumerates account spend by service.**
+
 Displays what services the account uses and how much is spent. Data is pulled from CloudWatch metrics and the AWS/Billing Namespace.
 
 ### enum_users_roles_policies_groups
 > **Enumerates users, roles, customer-managed policies, and groups.**
 
 This module collects information from all users, roles, *custom* policies, and groups. Only custom policies set by customers are captured, default AWS provided policies are skipped over.
+
+### enum_waf
+> **Detects rules and rule groups for WAF.**
+
+This module will enumerate [WAF](https://aws.amazon.com/waf/). The enumerated data includes the rule groups, rules and matching sets for those rules. Global WAF settings are enumerated the same as each individually-configured region, but they are stored separately in the Pacu database.
+
+
+
 ### get_credential_report
 > **Generates and downloads an [IAM credential report](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html#id_credentials_understanding_the_report_format).**
 
