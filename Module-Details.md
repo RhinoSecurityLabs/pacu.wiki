@@ -13,10 +13,20 @@ User permissions are obtained from the user, group the user belongs to, attached
 
 EC2 information is downloaded to **core/sessions/[session.name]/downloads/user_data.txt.** **Only** [User Data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html) is obtained from this module. This information is basically a shell script that is provided for the instance to run when the instance is launched. The module contains a dependency on the enum_ec2 module which provides the list of ec2 instances to query against.
 
+### ebs_snapshot_explorer
+> **Restores and attaches EBS volumes/snapshots to an EC2 instance of your choice.
+
+This module will cycle through existing EBS volumes and create snapshots of them, then restore those snapshots and existing snapshots to new EBS volumes, which will then be attached to the supplied EC2 instance for you to mount. This will give you access to the files on the various volumes, where you can then look for sensitive information. Afterwards, it will cleanup the created volumes and snapshots by detaching them from your instance and removing them from the AWS account.
+
 ### enum_account
 > **Enumerates data About the account itself**
 
 Determines information about the AWS account itself.
+
+### enum_assume_role
+> **Enumerates existing roles in other AWS accounts to try and gain access via misconfigurations.
+
+This module takes in an AWS account ID and tries to enumerate role names within that account. If one is discovered and it is misconfigured to allow role-assumption from a wide group, it is possible to assume that role and gain access to that AWS account through this method. NOTE: This module is listed under the recon_enum_no_keys category because it is not recommended to use compromised keys to run this module. This module DOES require a set of AWS keys, but it will spam CloudTrail with "AssumeRole" logs, so it is suggested to use a personal account to run this. The keys you use should have the sts:AssumeRole permission on any resource ("*") to identify/assume misconfigured roles, but you will still be able to enumerate roles that exist without it.
 
 ### enum_codebuild
 > **Enumerates CodeBuild builds and projects while looking for sensitive data**
@@ -44,6 +54,12 @@ This module is designed to gather a list of all elastic load balancers and store
 > **Enumerates Glue connections, crawlers, databases, development endpoints, and jobs.**
 
 [Glue](https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html) is an AWS service that builds and manages data warehouses. This module examines Glue for any possible security vulnerabilities. Connection information displays any relevant connection information from Glue to other data sources. [Crawlers](https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html) contain information on the databases they gather raw data from, their schedule, any schema information on the tables they crawl, and especially their targets. [DevEndpoints](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-dev-endpoint.html#aws-glue-api-dev-endpoint-DevEndpoint) contain information on Glue endpoints and their relevant network and authentication information. [Database](https://docs.aws.amazon.com/glue/latest/webapi/API_Database.html) objects are also queried which contain descriptions and where they are located.
+
+### enum_iam_users
+> **Enumerates IAM users in a separate AWS account, given the account ID.
+
+This module takes in a valid AWS account ID and tries to enumerate existing IAM users within that account. It does so by trying to update the AssumeRole policy document of the role that you pass into --role-name. For your safety, it updates the policy with an explicit deny against the AWS account/IAM user, so that no security holes are opened in your account during enumeration. NOTE: It is recommended to use personal AWS access keys for this script, as it will spam CloudTrail with "iam:UpdateAssumeRolePolicy" logs. The target account will not see anything in their logs though! The keys used must have the iam:UpdateAssumeRolePolicy permission on the role that you pass into --role-name to be able to identify a valid IAM user.
+
 ### enum_lambda
 > **Pulls data related to Lambda Functions, source code, aliases, event source mappings, versions, tags, and policies.**
 
@@ -215,3 +231,8 @@ This module will download Cloudwatch logs for logs found in a given time period.
 This module will take enumerated CloudTrail trails, GuardDuty detectors, various Config settings, CloudWatch alarms, and VPC flow logs and present you with the option of disabling or deleting each one. For CloudTrail, you also have the option of minimizing it. Minimizing a trail leaves it enabled, but changes all the settings to their very basic level. These changes include: removing the associated SNS topic, disabling global service event logging, disabling multi-regional log collection, disabling log file validation, and removing the associated CloudWatch log group/role. The idea of this is to minimize the amount of logging in the environment without calling dangerous APIs like disable or delete.
 
 **WARNING:** This module will make changes to the AWS environment.
+
+### whitelist_guardduty
+> **Adds an IP address to the list of trusted IPs in GuardDuty.
+
+This module accepts a file containing IPv4 addresses and adds them to the GuardDuty list of trusted IPs to basically disable security alerts against these IPs. A remote file location is required for this list, as that is what the GuardDuty API requires. Note: This will not erase any existing GuardDuty findings, it will only prevent future findings related to the included IP addresses. WARNING: Only one list of trusted IP addresses is allowed per GuardDuty detector. This module will prompt you to delete an existing list if you would like, but doing so could have unintended bad consequences on the target AWS environment.
