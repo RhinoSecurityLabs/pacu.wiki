@@ -1,5 +1,5 @@
 * [**Home**](https://github.com/RhinoSecurityLabs/pacu/wiki)
-* **Getting Started**
+* **User Information**
   * [Quick Start Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Quick-Start-Guide)
   * [Installation](https://github.com/RhinoSecurityLabs/pacu/wiki/Installation)
   * [Detailed User Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Detailed-Usage-Guide)
@@ -7,7 +7,7 @@
   * [Session Logs and Output](https://github.com/RhinoSecurityLabs/pacu/wiki/Session-Logs-and-Output)
   * [Advanced Capabilities](https://github.com/RhinoSecurityLabs/pacu/wiki/Advanced-Capabilities)
   * [Glossary](https://github.com/RhinoSecurityLabs/pacu/wiki/Glossary)
-* **Contributing to Pacu**
+* **Developer Information**
   * [Contribution Guidelines](https://github.com/RhinoSecurityLabs/pacu/wiki/Contribution-Guidelines)
   * [Module Development Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Development-Guide)
 * [**Warnings and Disclaimers**](https://github.com/RhinoSecurityLabs/pacu/wiki/Warnings-and-Disclaimers)
