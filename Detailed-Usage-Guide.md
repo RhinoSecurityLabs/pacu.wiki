@@ -1,14 +1,18 @@
 # Table of Contents
-* [Introduction](#introduction)
-* [Setup](#setup)
-* [Regions](#configuring-regions)
-* [Modules](#interacting-with-modules)
-* [Other](#other-commands)
+* **[Overview](#overview)**
+* **[Setup](#setup)**
+* **[Regions](#configuring-regions)**
+* **[Modules](#interacting-with-modules)**
+* **[Other](#other-commands)**
 ***
 
-## Introduction
+## Overview
+
+Pacu is a command line interface that provides a database and modules that allow security professionals to easily provided assessments on AWS environments. A local sqlite database maintains data and Pacu provides utilities to easily allow users and modules to store and reference access information and enumerated data found when engaging an AWS environment. Modules are steadily written by Rhino Security Labs, and the open-source community ensuring that the latest set of modules is available to the public as soon as they are developed.
 
 ## Setup
+
+A session is a reference to data regarding a singular AWS account. Session data includes sets of access keys and any discovered resources and configurations. Access keys pairs are security credentials that provide programmatic access to an AWS environment. Each key pair can be added in Pacu allowing a user to easily switch between different levels of access while maintaining a consistent snapshot of the targeted AWS environment. Pacu uses the active set of credentials while running modules.
 
 ## Configuring regions
 
