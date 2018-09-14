@@ -11,8 +11,8 @@
   * [Advanced Capabilities](https://github.com/RhinoSecurityLabs/pacu/wiki/Advanced-Capabilities)
   * [Glossary](https://github.com/RhinoSecurityLabs/pacu/wiki/Glossary)
 * **Developer Information**
-  * [Contribution Guidelines](https://github.com/RhinoSecurityLabs/pacu/wiki/Contribution-Guidelines)
   * [Module Development Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Development-Guide)
+  * [Contribution Guidelines](https://github.com/RhinoSecurityLabs/pacu/wiki/Contribution-Guidelines)
 * [**Warnings and Disclaimers**](https://github.com/RhinoSecurityLabs/pacu/wiki/Warnings-and-Disclaimers)
 * [**FAQ**](https://github.com/RhinoSecurityLabs/pacu/wiki/FAQ)
 
