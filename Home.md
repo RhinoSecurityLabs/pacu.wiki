@@ -4,7 +4,7 @@ Pacu is an open source AWS exploitation framework, designed for offensive securi
 
 # Navigating the Wiki
 
-## Getting Started
+## Getting Started as a User
 
 This is where you want to go if you're looking for more information on how to use Pacu. 
 
@@ -15,7 +15,7 @@ This is where you want to go if you're looking for more information on how to us
 * The [Session Logs and Other Output](https://github.com/RhinoSecurityLabs/pacu/wiki/Session-Logs-and-Other-Output) page provides an easy-to-follow explanation of what Pacu's various logs contain and where to find them.
 * The [Glossary](https://github.com/RhinoSecurityLabs/pacu/wiki/Glossary) provides straightforward definitions for important terms related to Pacu and AWS security in general.
 
-## Contributing to Pacu
+## Getting Started as a Module Developer
 
 If you're looking to contribute to the Pacu project, either directly to the framework code or by creating new modules for use by the community, this is where you want to go.
 
