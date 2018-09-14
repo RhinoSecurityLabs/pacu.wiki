@@ -1,8 +1,9 @@
-**Q: What kind of company is Rhino Security Labs?**
+**Q: Who created/developed Pacu?**
 
-> Rhino Security Labs is a boutique penetration testing company with focus on network, cloud, and web/mobile application penetration testing services. You can learn more about us on our website [Rhinosecuritylabs.com/](https://rhinosecuritylabs.com/)
+> Pacu was made by Spencer Gietzen, Benjamin Caudill, and the development team at Rhino Security Labs.  Rhino Security Labs is a boutique penetration testing company with focus on cloud, application, and instructure penetration testing.
+You can learn more about us on our website rhinosecuritylabs.com.
 
 
-**Q: What is a Pacu?**
+**Q: Where does the name 'Pacu' mean?**
 
-> A Pacu is a relative of the Piranha that lives in the Amazon.
+> A Pacu is a carnivorous fish, related to the piranha, that lives in the Amazon.
