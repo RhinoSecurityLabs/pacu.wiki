@@ -7,14 +7,6 @@
    4. [Start Pacu](#4-start-pacu)
    5. [Set Keys](#5-set-aws-keys)
    6. [Running Modules](#6-running-modules)
-2. **[Creating AWS Keys](#creating-aws-keys)**
-   1. [IAM User Dashboard](#1-go-to-iam-user-dashboard)
-   2. [Add User](#2-click-add-user-button)
-   3. [Enter Information](#3-enter-user-name-and-access-type)
-   4. [Set Permissions](#4-set-permissions)
-   5. [Review User Creation](#5-review-user-creation)
-   6. [Confirm User Creation](#6-confirm-user-creation)
-3. **[Example Scenarios](#example-scenarios)**
 
 ###
 
@@ -51,7 +43,7 @@ Enter `python3 pacu.py` to launch Pacu.
 
 ## 5. Set AWS Keys
 
-This step will set an AWS keypair to test against. If you do not know how to create AWS keys, click [here](#creating-aws-keys)
+This step will set an AWS keypair to test against. If you do not know how to create AWS keys, click [here](https://github.com/RhinoSecurityLabs/pacu/wiki/AWS-Basics-and-Security#creating-aws-keys)
 
 1. **Key alias** - Used internally within Pacu and is associated with a AWS key pair. Has no bearing on AWS permissions.
 
