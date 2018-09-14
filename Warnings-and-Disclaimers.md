@@ -1,19 +1,6 @@
 # Modules which make changes to target environments
 
-These following modules make changes to the AWS environment that you may want to revert when done working with them (IE:  change security group settings).
-
-  * backdoor_assume_role
-  * privesc_scan
-  * disrupt_monitoring
-  * backdoor_users_keys
-  * backdoor_users_password
-  * add_ec2_startup_sh_script
-  * backdoor_ec2_sec_groups
-  * get_credential_report
-  * create_api_gateway_keys
-  * generate_lightsail_ssh_keys
-  * generate_temp_lightsail_access
-  * sysman_ec2_rce
+Many Pacu modules make changes to the target AWS environment, but not all of those modules include a cleanup function to undo those changes. When attacking an environment with Pacu, be sure to clean up as necessary to try and keep the environment in the same state that it started in when you are finished.
 
 # Disclaimers
 
