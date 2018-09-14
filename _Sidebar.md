@@ -6,7 +6,7 @@
   * [Module Details](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Details)
   * [Session Logs and Output](https://github.com/RhinoSecurityLabs/pacu/wiki/Session-Logs-and-Output)
   * [Glossary](https://github.com/RhinoSecurityLabs/pacu/wiki/Glossary)
-  * [Advanced Capabilities](https://github.com/RhinoSecurityLabs/pacu/wiki/PacuProxy)
+  * [Advanced Capabilities](https://github.com/RhinoSecurityLabs/pacu/wiki/Advanced-Capabilities)
 * **Contributing to Pacu**
   * [Contribution Guidelines](https://github.com/RhinoSecurityLabs/pacu/wiki/Contribution-Guidelines)
   * [Module Development Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Development-Guide)
