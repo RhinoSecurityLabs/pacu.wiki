@@ -1,4 +1,7 @@
 * [**Home**](https://github.com/RhinoSecurityLabs/pacu/wiki)
+* **AWS Security Basics**
+  * [AWS Basics and Security](https://github.com/RhinoSecurityLabs/pacu/wiki/AWS-Basics-and-Security)
+  * [AWS Penetration Testing](https://github.com/RhinoSecurityLabs/pacu/wiki/AWS-Penetration-Testing)
 * **User Information**
   * [Quick Start Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Quick-Start-Guide)
   * [Installation](https://github.com/RhinoSecurityLabs/pacu/wiki/Installation)
