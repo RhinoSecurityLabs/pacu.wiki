@@ -43,7 +43,7 @@ Enter `python3 pacu.py` to launch Pacu.
 
 ## 5. Set AWS Keys
 
-This step will set an AWS keypair to test against. If you do not know how to create AWS keys, click [here](https://github.com/RhinoSecurityLabs/pacu/wiki/AWS-Basics-and-Security#creating-aws-keys)
+This step will set an AWS keypair to test against. If you do not know how to create AWS keys, click [here](https://github.com/RhinoSecurityLabs/pacu/wiki/AWS-Basics-and-Security#creating-aws-keys).
 
 1. **Key alias** - Used internally within Pacu and is associated with a AWS key pair. Has no bearing on AWS permissions.
 
@@ -66,6 +66,6 @@ This step will set an AWS keypair to test against. If you do not know how to cre
 
   A module can be executed in the format `run <module_name> [--keyword-arguments]`
 
-  This guide uses a set of created AWS keys and permissions created during the following [guide](#creating-aws-keys) to enumerate networking and instance data for the given account for all regions automatically.
+  This guide uses a set of created AWS keys and permissions created following the guide located [here](https://github.com/RhinoSecurityLabs/pacu/wiki/AWS-Basics-and-Security#creating-aws-keys) to enumerate networking and instance data for the given account for all regions automatically.
 
   ![enum_ec2](images/quickstart/enum_ec2.gif)
