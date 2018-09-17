@@ -1,239 +1,206 @@
-## Recon 
-### s3_finder
-> **Enumerates/bruteforces S3 buckets based on different parameters.**
-
-This module produces bucket name permutations based on a given name and a list of keywords. If bruteforcing, the keyword list is downloaded automatically from RhinoSecurityLabs, otherwise the module can refer to a user-supplied list of keywords. After the bucket name list is created, the combinations are tested and 2 lists of buckets are recorded: buckets that exist, and buckets that are listable. 
-
-### confirm_permissions
-> **Tries to get a confirmed list of permissions for the current user.**
-
-User permissions are obtained from the user, group the user belongs to, attached policies to the user, or attached policies to the group.
-### download_ec2_userdata
-> **Downloads user data from EC2 instances.**
-
-EC2 information is downloaded to **core/sessions/[session.name]/downloads/user_data.txt.** **Only** [User Data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html) is obtained from this module. This information is basically a shell script that is provided for the instance to run when the instance is launched. The module contains a dependency on the enum_ec2 module which provides the list of ec2 instances to query against.
-
-### ebs_snapshot_explorer
-> **Restores and attaches EBS volumes/snapshots to an EC2 instance of your choice.**
-
-This module will cycle through existing EBS volumes and create snapshots of them, then restore those snapshots and existing snapshots to new EBS volumes, which will then be attached to the supplied EC2 instance for you to mount. This will give you access to the files on the various volumes, where you can then look for sensitive information. Afterwards, it will cleanup the created volumes and snapshots by detaching them from your instance and removing them from the AWS account.
-
-### enum_account
-> **Enumerates data About the account itself**
-
-Determines information about the AWS account itself.
-
-### enum_assume_role
+## RECON_UNAUTH
+### iam__enum_assume_role
 > **Enumerates existing roles in other AWS accounts to try and gain access via misconfigurations.**
 
 This module takes in an AWS account ID and tries to enumerate role names within that account. If one is discovered and it is misconfigured to allow role-assumption from a wide group, it is possible to assume that role and gain access to that AWS account through this method. NOTE: This module is listed under the recon_enum_no_keys category because it is not recommended to use compromised keys to run this module. This module DOES require a set of AWS keys, but it will spam CloudTrail with "AssumeRole" logs, so it is suggested to use a personal account to run this. The keys you use should have the sts:AssumeRole permission on any resource ("*") to identify/assume misconfigured roles, but you will still be able to enumerate roles that exist without it.
 
-### enum_codebuild
-> **Enumerates CodeBuild builds and projects while looking for sensitive data**
-
-This module enumerates all CodeBuild builds and projects, with the goal of finding sensitive information in the environment variables associated with each one, like passwords, secrets, or API keys.
-
-### enum_ebs_volumes_snapshots
-> **Enumerates EBS volumes and snapshots and logs any without encryption.**
-
-[Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumes.html) and [Snapshots](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSSnapshots.html) are data stores for [Elastic Beanstalk](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html). Volumes are treated similarly to a physical hard drive that is swappable between machines and maintains its state separate from a specific EC2 instance. Snapshots are incremental backups of volumes and contain the updated data changes of a volume.
-### enum_ec2
-> **Gather data from EC2 instances**
-
-This module is designed to take a set of user keys and query relevant information to get a better understanding of the network architecture for a target's account. By default, all information is automatically received, but arguments can be passed to filter out specific results. Before any calls to AWS itself are ran, dryruns are performed to ensure that the user has the proper permissions to run the commands rather than failing during the module's execution.
-
-### enum_ec2_termination_protection
-> **Gather a list of EC2 instances without termination protection.**
-
-EC2 termination protection assigns an additional verification step before an instance can be deleted. This module scans all EC2 instances in the specified regions and checks each instance individually for the termination protection attribute. 
-### enum_elb_logging
-> **Gather a list of Elastic Load Balancers and Elastic Load Balancers with logging disabled**
-
-This module is designed to gather a list of all elastic load balancers and store the data found in the Pacu database. Mulitple calls might be necessary, but the module ensures that all load balancers are stored in increments of 400. After all of the load balancers have been collected and stored in the database, each individual load balancer is checked and the load balancers that have logging disabled are stored in the database.
-### enum_glue
-> **Enumerates Glue connections, crawlers, databases, development endpoints, and jobs.**
-
-[Glue](https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html) is an AWS service that builds and manages data warehouses. This module examines Glue for any possible security vulnerabilities. Connection information displays any relevant connection information from Glue to other data sources. [Crawlers](https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html) contain information on the databases they gather raw data from, their schedule, any schema information on the tables they crawl, and especially their targets. [DevEndpoints](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-dev-endpoint.html#aws-glue-api-dev-endpoint-DevEndpoint) contain information on Glue endpoints and their relevant network and authentication information. [Database](https://docs.aws.amazon.com/glue/latest/webapi/API_Database.html) objects are also queried which contain descriptions and where they are located.
-
-### enum_iam_users
+### iam__enum_iam_users
 > **Enumerates IAM users in a separate AWS account, given the account ID.**
 
 This module takes in a valid AWS account ID and tries to enumerate existing IAM users within that account. It does so by trying to update the AssumeRole policy document of the role that you pass into --role-name. For your safety, it updates the policy with an explicit deny against the AWS account/IAM user, so that no security holes are opened in your account during enumeration. NOTE: It is recommended to use personal AWS access keys for this script, as it will spam CloudTrail with "iam:UpdateAssumeRolePolicy" logs. The target account will not see anything in their logs though! The keys used must have the iam:UpdateAssumeRolePolicy permission on the role that you pass into --role-name to be able to identify a valid IAM user.
 
-### enum_lambda
-> **Pulls data related to Lambda Functions, source code, aliases, event source mappings, versions, tags, and policies.**
+### s3__bucket_finder
+> **Enumerates/bruteforces S3 buckets based on different parameters.**
 
-This module gathers information related to Lambda functions including the function name and ARN. Other useful information enumerated includes a link to download the source for each function, aliases, event source mappings, versions, policies, and tags. The --all-versions flag can be set when running this module to pull all function versions instead of just the latest.
+This module searches across every AWS region for a variety of bucket names based on a domain name, subdomains, affixes given and more. Currently the tool will only present to you whether or not the bucket exists or if they are listable.
 
-### enum_lateral_movement
+## ENUM
+### aws__enum_account
+> **Enumerates data About the account itself.**
+
+Determines information about the AWS account itself.
+
+### aws__enum_spend
+> **Enumerates account spend by service.**
+
+Display what services the account uses and how much is spent. Data is pulled from CloudWatch metrics and the AWS/Billing Namespace.
+
+### codebuild__enum
+> **Enumerates CodeBuild builds and projects while looking for sensitive data**
+
+This module enumerates all CodeBuild builds and projects, with the goal of finding sensitive information in the environment variables associated with each one, like passwords, secrets, or API keys.
+
+### ebs__enum_volumes_snapshots
+> **Enumerates EBS volumes and snapshots and logs any without encryption.**
+
+This module will enumerate all of the Elastic Block Store volumes, snapshots, and snapshot permissions in the account and save the data to the current session. It will also note whether or not each volume/snapshot is encrypted, then write a list of the unencrypted volumes to ./sessions/[current_session_name]/downloads/unencrypted_ebs_volumes_[timestamp].csv and unencrypted snapshots to ./sessions/[current_session_name]/downloads/unencrypted_ebs_snapshots_[timestamp].csv in .CSV format.
+
+### ec2__check_termination_protection
+> **Collects a list of EC2 instances without termination protection.**
+
+This module will check to see if EC2 instance termination protection is enabled for a set of instances. By default, this module will run against all instances. All instances with termination protection disabled will be written to a file at ./sessions/[current_session_name]/downloads/termination_protection_disabled_[timestamp].csv in .CSV format.
+
+### ec2__download_userdata
+> **Downloads User Data from EC2 instances.**
+
+This module will take a list of EC2 instance IDs and request then download the User Data associated with each instance. All of the data will be saved to ./sessions/[session_name]/downloads/user_data.txt.
+
+### ec2__enum
+> **Enumerates a ton of relevant EC2 info.**
+
+The module is used to enumerate the following EC2 data from a set of regions on an AWS account: instances, security groups, elastic IP addresses, VPN customer gateways, dedicated hosts, network ACLs, NAT gateways, network interfaces, route tables, subnets, VPCs, and VPC endpoints. By default, all data will be enumerated, but if any arguments are passed in indicating what data to enumerate, only that specific data will be enumerated.
+
+### glue__enum
+> **Enumerates Glue connections, crawlers, databases, development endpoints, and jobs.**
+
+This module enumerates all relevant data from AWS Glue, including connections, crawlers, databases, development endpoints, and jobs. By default, everything will be enumerated, but by passing available arguments, you can specify what data you want. For example, if any arguments are passed in, only the passed in arguments will be enumerated, but if either all or no arguments are passed in, everything will be enumerated.
+
+### iam__enum_permissions
+> **Tries to get a confirmed list of permissions for the current (or all) user(s).**
+
+This module will attempt to use IAM APIs to enumerate a confirmed list of IAM permissions for the current user. This is done by checking attached and inline policies for the user and the groups they are in.
+
+### iam__enum_users_roles_policies_groups
+> **Enumerates users, roles, customer-managed policies, and groups.**
+
+This module requests the info for all users, roles, customer-managed policies, and groups in the account. If no arguments are supplied, it will enumerate all four, if any are supplied, it will enumerate those only.
+
+### iam__get_credential_report
+> **Generates and downloads an IAM credential report.**
+
+This module tries to download a credential report for the AWS account, giving a lot of authentication history/info for users in the account. If it does not find a report, it will prompt you to generate one. The report is saved in ./sessions/[current_session_name]/downloads/get_credential_report_[current_time].csv
+
+### inspector__get_reports
+> **Captures vulnerabilties found when running a preconfigured inspector report.**
+
+This module captures findings for reports in regions that support AWS Inspector. The optional argument --download-reports will automatically download any reports found into the session downloads directory under a folder named after the run id of the inspector report.
+
+### lambda__enum
+> **Enumerates data from AWS Lambda.**
+
+This module pulls data related to Lambda Functions, source code, aliases, event source mappings, versions, tags, and policies.
+
+### lightsail__enum
+> **Captures common data associated with Lightsail**
+
+This module examines Lightsail data fields and automatically enumerates them for all available regions. Available fields can be passed upon execution to only look at certain types of data. By default, all Lightsail fields will captured.
+
+## ESCALATE
+### aws__privesc_scan
+> **An IAM privilege escalation path finder and abuser.**
+
+This module will scan for permission misconfigurations to see where privilege escalation will be possible. Available attack paths will be presented to the user and executed on if chosen. Warning: Due to the implementation in IAM policies, this module has a difficult time parsing "NotActions". If your user has any NotActions associated with them, it is recommended to manually verify the results of this module. NotActions are noted with a "!" preceeding the action when viewing the results of the "whoami" command. For more information on what NotActions are, visit the following link: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html
+
+## LATERAL_MOVE
+### cloudtrail__csv_injection
+> **Inject malicious formulas/data into CloudTrail event history.**
+
+This module will attempt to create a CloudTrail trail with a malicious Microsoft Excel and/or Google Sheets formula as the name as well as try to create an EC2 instance with the formula as the image ID. This is because a failed call won't work correctly. The failed events will be logged to CloudTrail's "Event history" page, where the past 90 days of API calls are listed. The logs can be exported to a .csv file, which due to the way that CloudTrail displays/exports the "Affected Resources" column, the formula we supply as a payload will attempt to execute. Payloads exist for both Microsoft Excel and Google Sheets. My blog post for this specific module is here: https://rhinosecuritylabs.com/aws/cloud-security-csv-injection-aws-cloudtrail/. Further reading can be found here: https://www.we45.com/2017/02/14/csv-injection-theres-devil-in-the-detail/ and here: http://georgemauer.net/2017/10/07/csv-injection.html
+
+### vpc__enum_lateral_movement
 > **Looks for Network Plane lateral movement opportunities.**
 
 Looks for DirectConnect, VPN or VPC Peering to understand where you can go once you compromise an instance inside a VPC.
 
-### enum_lightsail
-> **Examines Lightsail data fields and automatically enumerates them for all available regions.**
-
-This module gathers information related to Lightsail including active-names, blueprints, bundles, instances, key-pairs, operations, static-ips, disks, disk-snapshots, and load-balancers. By default, all fields are captured, otherwise they can be specified.
-
-### enum_monitoring
-> **Detects monitoring and logging capabilities.**
-
-This module gathers information from AWS [Shield](https://aws.amazon.com/shield/)(DDoS Protection), [CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)(Security Auditing), and [GuardDuty](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html)(Log monitoring). If there is a Shield subscription in place, this module will collect data related to the length of the subscription and any protection limits. Cloud trail data includes relevant information including any S3 buckets where the logs are delivered, and whether the logs are checked for [validation](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html) that they have not been tampered with. Any GuardDuty information would relate to detector IDs and their respective regions where they are active. 
-
-### enum_permissions_bruteforce
-> **Enumerates permissions using brute force**
-
-This module will automatically run through all possible API calls in order to enumerate permissions without the use of IAM permissions.
-
-### enum_spend
-> **Enumerates account spend by service.**
-
-Displays what services the account uses and how much is spent. Data is pulled from CloudWatch metrics and the AWS/Billing Namespace.
-
-### enum_users_roles_policies_groups
-> **Enumerates users, roles, customer-managed policies, and groups.**
-
-This module collects information from all users, roles, *custom* policies, and groups. Only custom policies set by customers are captured, default AWS provided policies are skipped over.
-
-### enum_waf
-> **Detects rules and rule groups for WAF.**
-
-This module will enumerate [WAF](https://aws.amazon.com/waf/). The enumerated data includes the rule groups, rules and matching sets for those rules. Global WAF settings are enumerated the same as each individually-configured region, but they are stored separately in the Pacu database.
-
-### get_credential_report
-> **Generates and downloads an [IAM credential report](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html#id_credentials_understanding_the_report_format).**
-
-The credential report is produced by AWS/IAM, the report is decoded by the module in a CSV format, and downloaded to the respective **core/sessions/{session.name}/downloads** folder. The fields contained include are user, arn, user password information, mfa status, access_key information, certification information, and more.
-
-**WARNING:** This module will make changes to the AWS environment.
-
-### s3_bucket_dump
-> **Enumerate and dumps files from S3 buckets.**
-
-This module downloads either, all files for a user's buckets, selected files in a given file with a format of filename.ext@bucketname separated by lines, or all files for every of the user's buckets. Great care must be taken when downloading files because terabytes of data could potentially be downloaded. 
-
-Files are downloaded at **core/sessions/{session.name}/downloads/s3_dump/{bucket}/{s3_obj_key}**. 
-
-File names are downloaded to **core/sessions/{sesion.name}/downloads/s3_dump/s3_bucket_dump_file_names.txt**
-
-### inspector_report_fetcher
-> **Captures vulnerabilties found when running a preconfigured inspector report**
-
-This module captures findings for reports in regions that support AWS Inspector. The optional argument --download-reports will automatically download any reports found into the session downloads directory under a folder named after the run id of the inspector report.
-
-
-***
-	
-## Post Exploitation
-### add_ec2_startup_sh_script
-> **Stops and restarts EC2 instances to execute code as the root or SYSTEM user.**
-
-This module will attempt to stop the chosen EC2 instances, store/display the User Data that is already set for each EC2 instance, update it with a shell script (.sh) of your choosing, then start the instances again. The shell script will be executed as root/SYSTEM everytime the specific instances are booted up.
-
-**WARNING:** This module will make changes to the AWS environment.
-
-### backdoor_ec2_sec_groups
-> **Adds backdoor rules to EC2 security groups.**
-
-This module adds rules to backdoor EC2 security groups. It attempts to open ingress port ranges from an IP of your choice.
-
-**WARNING:** This module will make changes to the AWS environment.
-
-### cloudtrail_csv_injection
-> **Inject malicious formulas/data into CloudTrail event history.**
-
-This module will attempt to create a CloudTrail trail with a malicious Microsoft Excel and/or Google Sheets formula as the name as well as try to create an EC2 instance with the formula as the image ID. This is because a failed call won\'t work correctly. The failed events will be logged to CloudTrail\'s "Event history" page, where the past 90 days of API calls are listed. The logs can be exported to a .csv file, which due to the way that CloudTrail displays/exports the "Affected Resources" column, the formula we supply as a payload will attempt to execute. Payloads exist for both Microsoft Excel and Google Sheets. My blog post for this specific module is here: https://rhinosecuritylabs.com/aws/cloud-security-csv-injection-aws-cloudtrail/. Further reading can be found here: https://www.we45.com/2017/02/14/csv-injection-theres-devil-in-the-detail/ and here: http://georgemauer.net/2017/10/07/csv-injection.html
-
-### create_api_gateway_keys
-> **Attempts to create an API gateway key for a (or all) rest APIs that are defined.**
+## EXPLOIT
+### api_gateway__create_api_keys
+> **Attempts to create an API Gateway key for any/all REST APIs that are defined.**
 
 This module automatically creates API keys for every available region. There is an included cleanup feature to remove old "Pacu" keys that are referenced by name.
 
-**WARNING:** This module will make changes to the AWS environment.
+### ec2__startup_shell_script
+> **Stops and restarts EC2 instances to execute code.**
 
-### download_lightsail_ssh_keys
+This module will attempt to stop the chosen EC2 instances, store/display the User Data that is already set for each EC2 instance, update it with a shell script (.sh) of your choosing, then start the instances again. The shell script will be executed as root/SYSTEM everytime the specific instances are booted up.
+
+### lightsail__download_ssh_keys
 > **Downloads Lightsails default SSH key pairs.**
 
 This module downloads the accounts default public and private SSH keys for AWS Lightsail.
 
-### generate_lightsail_ssh_keys
+### lightsail__generate_ssh_keys
 > **Creates SSH keys for available regions in AWS Lightsail.**
 
 This module creates SSH keys that can be used to connect to Lightsail instances. New keys can be created, or a public key file can be passed to import a pre-existing key.
 
-**WARNING:** This module will make changes to the AWS environment.
-
-### generate_temp_lightsail_access
+### lightsail__generate_temp_access
 > **Creates temporary SSH keys for available instances in AWS Lightsail.**
 
-This module creates temporary SSH keys that can be used to connect to Lightsail instances, and downloads them into the session\'s download directory.
+This module creates temporary SSH keys that can be used to connect to Lightsail instances, and downloads them into the session's download directory.
 
-**WARNING:** This module will make changes to the AWS environment.
-
-### sysman_ec2_rce
+### systemsmanager__rce_ec2
 > **Tries to execute code as root/SYSTEM on EC2 instances.**
 
-This module tries to execute arbitrary code on EC2 instances as root/SYSTEM using EC2 Systems Manager. To do so, it will first try to enumerate EC2 instances that are running operating systems that have the Systems Manager agent installed by default. Then, it will attempt to find the Systems Manager IAM instance profile, or try to create it if it cannot find it. If successful, it will try to attach it to the instances enumerated earlier. Then it will use EC2 Run Command to execute arbitrary code on the EC2 instances as either root (Linux) or SYSTEM (Windows). If PacuProxy is listening and no command argument is passed in, then by default, this module will execute a PacuProxy stager on the target hosts to get a PacuProxy agent to route commands through/give you shell access. Note: Linux targets will run the command using their default shell (bash/etc.) and Windows hosts will run the command using PowerShell, so be weary of that when trying to run the same command against both operating systems.
+This module tries to execute arbitrary code on EC2 instances as root/SYSTEM using EC2 Systems Manager. To do so, it will first try to enumerate EC2 instances that are running operating systems that have the Systems Manager agent installed by default. Then, it will attempt to find the Systems Manager IAM instance profile, or try to create it if it cannot find it. If successful, it will try to attach it to the instances enumerated earlier. Then it will use EC2 Run Command to execute arbitrary code on the EC2 instances as either root (Linux) or SYSTEM (Windows). If PacuProxy is listening and no command argument is passed in, then by default, this module will execute a PacuProxy stager on the target hosts to get a PacuProxy agent to route commands through/give you shell access. Note: Linux targets will run the command using their default shell (bash/etc.) and Windows hosts will run the command using PowerShell, so be weary of that when trying to run the same command against both operating systems. NOTE: Sometimes Systems Manager Run Command can delay the results of a call by a random amount. I have experienced 15 minute delays before my command was executed on the target, so if this module successfully completes and it seems that your command did not execute like it was supposed to, then wait at least 15 minutes before trying again.
 
-**WARNING:** This module will make changes to the AWS environment.
 
-###
 
-## Escalation
-### backdoor_assume_role
+
+## PERSIST
+### iam__backdoor_assume_role
 > **Creates assume-role trust relationships between users and roles.**
 
-This module creates a trust relationship between one or more user accounts and one or more roles in the account, allowing those users to assume those roles.',
+This module creates a trust relationship between one or more user accounts and one or more roles in the account, allowing those users to assume those roles.
 
-**WARNING:** This module will make changes to the AWS environment.
+### iam__backdoor_ec2_sec_groups
+> **Adds backdoor rules to EC2 security groups.**
 
-### privesc_scan
-> **An IAM privilege escalation path finder and abuser.**
+This module adds rules to backdoor EC2 security groups. It attempts to open ingress port ranges from an IP of your choice.
 
-This module will scan for permission misconfigurations to see where privilege escalation will be possible. Available attack paths will be presented to the user and executed on if chosen.\n',
-
-**WARNING:** This module will make changes to the AWS environment.
-
-***
-
-## Persistence
-### backdoor_users_keys
+### iam__backdoor_users_keys
 > **Adds API keys to other users.**
 
 This module attempts to add an AWS API key to users in the account. If all users are going to be backdoored, if it has not already been run, this module will run "enum_users_roles_policies_groups" to fetch all of the users in the account.
 
-**WARNING:** This module will make changes to the AWS environment.
-
-### backdoor_users_password
+### iam__backdoor_users_password
 > **Adds a password to users without one.**
 
 This module attempts to add a password to users in the account. If all users are going to be backdoored, if it has not already been run, this module will run "enum_users_roles_policies_groups" to fetch all of the users in the account. Passwords can not be added to user accounts that 1) have a password already or 2) have ever had a password, regardless if it has been used before or not. If the module detects that a user already has a password, they will be ignored.
 
-**WARNING:** This module will make changes to the AWS environment.
-
-***
-
-## Logging
-### dl_cloudtrail_event_history
+## EVADE
+### cloudtrail__download_event_history
 > **Downloads CloudTrail event history to JSON files.**
 
-This module will download the CloudTrail event history for each specified region in both JSON format to ./sessions/[current_session_name]/downloads/cloudtrail_[region]_event_history_[timestamp].json.
+This module will download the CloudTrail event history for each specified region in both JSON format to ./sessions/[current_session_name]/downloads/cloudtrail_[region]_event_history_[timestamp].json. Warning: This module can take a very long time to complete because the maximum events per API call is 50, when there could be tens or hundreds of thousands or more total events to download. A rough estimate is about 10000 events retrieved per five minutes.
 
-### dl_cloudwatch_logs
-> **Downloads Cloudwatch logs to CSV files.**
+### cloudwatch__download_logs
+> **Captures CloudWatch logs and downloads them to the session downloads folder**
 
-This module will download Cloudwatch logs for logs found in a given time period. ./sessions/[current_session_name]/downloads/cloud_watch_logs/[timestamp]/.
+This module examines all logs for all regions and saves them as CSV files. By default, only events that were logged in the past 24 hours will be captured. Otherwise, they will be captured based on the passed time arguments. The files will be downloaded in a similar format to pacu/sessions/{session}/downloads/cloud_watch_logs/{timestamp}, with session being the active session, and timestamp being the start of this module's execution.
 
-### disrupt_monitoring
+### detection__disruption
 > **Disables, deletes, or minimizes various logging/monitoring services.**
 
 This module will take enumerated CloudTrail trails, GuardDuty detectors, various Config settings, CloudWatch alarms, and VPC flow logs and present you with the option of disabling or deleting each one. For CloudTrail, you also have the option of minimizing it. Minimizing a trail leaves it enabled, but changes all the settings to their very basic level. These changes include: removing the associated SNS topic, disabling global service event logging, disabling multi-regional log collection, disabling log file validation, and removing the associated CloudWatch log group/role. The idea of this is to minimize the amount of logging in the environment without calling dangerous APIs like disable or delete.
 
-**WARNING:** This module will make changes to the AWS environment.
+### detection__enumerate_services
+> **Detects monitoring and logging capabilities.**
 
-### whitelist_guardduty
+This module will enumerate the different logging and monitoring capabilities that have been implemented in the current AWS account. By default the module will enumerate all services that it supports, but by specifying the individual arguments, it is possible to target specific services. The supported services include CloudTrail, CloudWatch, Config, Shield, VPC, and GuardDuty. Not all regions contain support for AWS Config aggregators, so no attempts are made to obtain aggregators in unsupported regions. When a permission issue is detected for an action, future attempts to call that action will be skipped. If permissions to enumerate a service have all been invalidated, the enumeration of that service will stop for all subsequen regions and the module will continue execution.
+
+### elb__enum_logging
+> **Collects a list of Elastic Load Balancers without access logging.**
+
+This module will enumerate all EC2 Elastic Load Balancers and save their data to the current session, as well as write a list of ELBs with logging disabled to ./sessions/[current_session_name]/downloads/elbs_no_logs_[timestamp].csv.
+
+### guardduty__whitelist_ip
 > **Adds an IP address to the list of trusted IPs in GuardDuty.**
 
 This module accepts a file containing IPv4 addresses and adds them to the GuardDuty list of trusted IPs to basically disable security alerts against these IPs. A remote file location is required for this list, as that is what the GuardDuty API requires. Note: This will not erase any existing GuardDuty findings, it will only prevent future findings related to the included IP addresses. WARNING: Only one list of trusted IP addresses is allowed per GuardDuty detector. This module will prompt you to delete an existing list if you would like, but doing so could have unintended bad consequences on the target AWS environment.
 
-**WARNING:** This module will make changes to the AWS environment.
+### waf__enum
+> **Detects rules and rule groups for WAF.**
+
+This module will enumerate WAF. The enumerated data includes the rule groups, rules and matching sets for those rules. Global WAF settings are enumerated the same as each individually-configured region, but they are stored separately in the Pacu database.
+
+## EXFIL
+### ebs__explore_snapshots
+> **Restores and attaches EBS volumes/snapshots to an EC2 instance of your choice.**
+
+This module will cycle through existing EBS volumes and create snapshots of them, then restore those snapshots and existing snapshots to new EBS volumes, which will then be attached to the supplied EC2 instance for you to mount. This will give you access to the files on the various volumes, where you can then look for sensitive information. Afterwards, it will cleanup the created volumes and snapshots by detaching them from your instance and removing them from the AWS account.
+
+### s3__download_bucket
+> **Enumerate and dumps files from S3 buckets.**
+
+This module scans the current account for AWS buckets and prints/stores as much data as it can about each one. With no arguments, this module will enumerate all buckets the account has access to, then prompt you to download all files in the bucket or not. Use --names-only or --dl-names to change that. The files will be downloaded to ./sessions/[current_session_name]/downloads/dl_s3_bucket/.
+
