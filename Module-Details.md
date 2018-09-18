@@ -4,7 +4,7 @@
 
 This module takes in an AWS account ID and tries to enumerate role names within that account. If one is discovered and it is misconfigured to allow role-assumption from a wide group, it is possible to assume that role and gain access to that AWS account through this method. NOTE: This module is listed under the recon_enum_no_keys category because it is not recommended to use compromised keys to run this module. This module DOES require a set of AWS keys, but it will spam CloudTrail with "AssumeRole" logs, so it is suggested to use a personal account to run this. The keys you use should have the sts:AssumeRole permission on any resource ("*") to identify/assume misconfigured roles, but you will still be able to enumerate roles that exist without it.
 
-### iam__enum_iam_users
+### iam__enum_users
 > **Enumerates IAM users in a separate AWS account, given the account ID.**
 
 This module takes in a valid AWS account ID and tries to enumerate existing IAM users within that account. It does so by trying to update the AssumeRole policy document of the role that you pass into --role-name. For your safety, it updates the policy with an explicit deny against the AWS account/IAM user, so that no security holes are opened in your account during enumeration. NOTE: It is recommended to use personal AWS access keys for this script, as it will spam CloudTrail with "iam:UpdateAssumeRolePolicy" logs. The target account will not see anything in their logs though! The keys used must have the iam:UpdateAssumeRolePolicy permission on the role that you pass into --role-name to be able to identify a valid IAM user.
@@ -83,10 +83,10 @@ This module pulls data related to Lambda Functions, source code, aliases, event 
 ### lightsail__enum
 > **Captures common data associated with Lightsail**
 
-This module examines Lightsail data fields and automatically enumerates them for all available regions. Available fields can be passed upon execution to only look at certain types of data. By default, all Lightsail fields will captured.
+This module examines Lightsail data fields and automatically enumerates them for all available regions. Available fields can be passed upon execution to only look at certain types of data. By default, all Lightsail fields will be captured.
 
 ## ESCALATE
-### aws__privesc_scan
+### iam__privesc_scan
 > **An IAM privilege escalation path finder and abuser.**
 
 This module will scan for permission misconfigurations to see where privilege escalation will be possible. Available attack paths will be presented to the user and executed on if chosen. Warning: Due to the implementation in IAM policies, this module has a difficult time parsing "NotActions". If your user has any NotActions associated with them, it is recommended to manually verify the results of this module. NotActions are noted with a "!" preceeding the action when viewing the results of the "whoami" command. For more information on what NotActions are, visit the following link: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html
@@ -107,6 +107,11 @@ Looks for DirectConnect, VPN or VPC Peering to understand where you can go once 
 > **Attempts to create an API Gateway key for any/all REST APIs that are defined.**
 
 This module automatically creates API keys for every available region. There is an included cleanup feature to remove old "Pacu" keys that are referenced by name.
+
+### ebs__explore_snapshots
+> **Restores and attaches EBS volumes/snapshots to an EC2 instance of your choice.**
+
+This module will cycle through existing EBS volumes and create snapshots of them, then restore those snapshots and existing snapshots to new EBS volumes, which will then be attached to the supplied EC2 instance for you to mount. This will give you access to the files on the various volumes, where you can then look for sensitive information. Afterwards, it will cleanup the created volumes and snapshots by detaching them from your instance and removing them from the AWS account.
 
 ### ec2__startup_shell_script
 > **Stops and restarts EC2 instances to execute code.**
@@ -133,19 +138,16 @@ This module creates temporary SSH keys that can be used to connect to Lightsail 
 
 This module tries to execute arbitrary code on EC2 instances as root/SYSTEM using EC2 Systems Manager. To do so, it will first try to enumerate EC2 instances that are running operating systems that have the Systems Manager agent installed by default. Then, it will attempt to find the Systems Manager IAM instance profile, or try to create it if it cannot find it. If successful, it will try to attach it to the instances enumerated earlier. Then it will use EC2 Run Command to execute arbitrary code on the EC2 instances as either root (Linux) or SYSTEM (Windows). If PacuProxy is listening and no command argument is passed in, then by default, this module will execute a PacuProxy stager on the target hosts to get a PacuProxy agent to route commands through/give you shell access. Note: Linux targets will run the command using their default shell (bash/etc.) and Windows hosts will run the command using PowerShell, so be weary of that when trying to run the same command against both operating systems. NOTE: Sometimes Systems Manager Run Command can delay the results of a call by a random amount. I have experienced 15 minute delays before my command was executed on the target, so if this module successfully completes and it seems that your command did not execute like it was supposed to, then wait at least 15 minutes before trying again.
 
-
-
-
 ## PERSIST
+### ec2__backdoor_ec2_sec_groups
+> **Adds backdoor rules to EC2 security groups.**
+
+This module adds rules to backdoor EC2 security groups. It attempts to open ingress port ranges from an IP of your choice.
+
 ### iam__backdoor_assume_role
 > **Creates assume-role trust relationships between users and roles.**
 
 This module creates a trust relationship between one or more user accounts and one or more roles in the account, allowing those users to assume those roles.
-
-### iam__backdoor_ec2_sec_groups
-> **Adds backdoor rules to EC2 security groups.**
-
-This module adds rules to backdoor EC2 security groups. It attempts to open ingress port ranges from an IP of your choice.
 
 ### iam__backdoor_users_keys
 > **Adds API keys to other users.**
@@ -156,6 +158,13 @@ This module attempts to add an AWS API key to users in the account. If all users
 > **Adds a password to users without one.**
 
 This module attempts to add a password to users in the account. If all users are going to be backdoored, if it has not already been run, this module will run "enum_users_roles_policies_groups" to fetch all of the users in the account. Passwords can not be added to user accounts that 1) have a password already or 2) have ever had a password, regardless if it has been used before or not. If the module detects that a user already has a password, they will be ignored.
+
+
+## EXFIL
+### s3__download_bucket
+> **Enumerate and dumps files from S3 buckets.**
+
+This module scans the current account for AWS buckets and prints/stores as much data as it can about each one. With no arguments, this module will enumerate all buckets the account has access to, then prompt you to download all files in the bucket or not. Use --names-only or --dl-names to change that. The files will be downloaded to ./sessions/[current_session_name]/downloads/s3__download_bucket/.
 
 ## EVADE
 ### cloudtrail__download_event_history
@@ -173,7 +182,7 @@ This module examines all logs for all regions and saves them as CSV files. By de
 
 This module will take enumerated CloudTrail trails, GuardDuty detectors, various Config settings, CloudWatch alarms, and VPC flow logs and present you with the option of disabling or deleting each one. For CloudTrail, you also have the option of minimizing it. Minimizing a trail leaves it enabled, but changes all the settings to their very basic level. These changes include: removing the associated SNS topic, disabling global service event logging, disabling multi-regional log collection, disabling log file validation, and removing the associated CloudWatch log group/role. The idea of this is to minimize the amount of logging in the environment without calling dangerous APIs like disable or delete.
 
-### detection__enumerate_services
+### detection__enum_services
 > **Detects monitoring and logging capabilities.**
 
 This module will enumerate the different logging and monitoring capabilities that have been implemented in the current AWS account. By default the module will enumerate all services that it supports, but by specifying the individual arguments, it is possible to target specific services. The supported services include CloudTrail, CloudWatch, Config, Shield, VPC, and GuardDuty. Not all regions contain support for AWS Config aggregators, so no attempts are made to obtain aggregators in unsupported regions. When a permission issue is detected for an action, future attempts to call that action will be skipped. If permissions to enumerate a service have all been invalidated, the enumeration of that service will stop for all subsequen regions and the module will continue execution.
@@ -192,15 +201,3 @@ This module accepts a file containing IPv4 addresses and adds them to the GuardD
 > **Detects rules and rule groups for WAF.**
 
 This module will enumerate WAF. The enumerated data includes the rule groups, rules and matching sets for those rules. Global WAF settings are enumerated the same as each individually-configured region, but they are stored separately in the Pacu database.
-
-## EXFIL
-### ebs__explore_snapshots
-> **Restores and attaches EBS volumes/snapshots to an EC2 instance of your choice.**
-
-This module will cycle through existing EBS volumes and create snapshots of them, then restore those snapshots and existing snapshots to new EBS volumes, which will then be attached to the supplied EC2 instance for you to mount. This will give you access to the files on the various volumes, where you can then look for sensitive information. Afterwards, it will cleanup the created volumes and snapshots by detaching them from your instance and removing them from the AWS account.
-
-### s3__download_bucket
-> **Enumerate and dumps files from S3 buckets.**
-
-This module scans the current account for AWS buckets and prints/stores as much data as it can about each one. With no arguments, this module will enumerate all buckets the account has access to, then prompt you to download all files in the bucket or not. Use --names-only or --dl-names to change that. The files will be downloaded to ./sessions/[current_session_name]/downloads/dl_s3_bucket/.
-
