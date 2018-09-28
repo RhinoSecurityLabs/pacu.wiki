@@ -32,6 +32,15 @@ Pacu comes with a service_regions.json file in the modules folder, but the `upda
 * `run module_name` or `exec module_name` will run the specified module with its default parameters.
 * `run module_name --regions eu-west-1,us-west-1` will run the specified module against the eu-west-1 and us-west-1 regions (for modules that support the --regions argument), regardless of what regions are set for the current session.
 
+## Using the AWS CLI
+
+Pacu has integrated the AWS CLI into the list of supported commands. Any command that is run from within Pacu that starts with `aws` will be run in your local shell, so you can use the AWS CLI as required. This also means you can pipe that output into other commands such as `jq` to better format/parse it. This was added into Pacu to remove the need for multiple terminals open while attacking an environment, one for Pacu and one for the AWS CLI.
+
+Example:
+* `Pacu (Example:Example) > aws s3 ls` will run the AWS CLI command `aws s3 ls` and list available buckets in the target account.
+
+**Warning**: The AWS CLI uses a different method of authentication than Pacu. This means that the AWS CLI will **NOT** use the active Pacu keys, unless you have specifically set that up with the `aws configure` command. It is recommended to use AWS CLI profiles to handle that kind of authentication.
+
 ## Other commands
 
 * `set_keys` will create a new set of AWS keys within the Pacu session and set them as the active set.
