@@ -41,6 +41,14 @@ Example:
 
 **Warning**: The AWS CLI uses a different method of authentication than Pacu. This means that the AWS CLI will **NOT** use the active Pacu keys, unless you have specifically set that up with the `aws configure` command. It is recommended to use AWS CLI profiles to handle that kind of authentication.
 
+## Importing credentials from the AWS CLI
+
+The `import_keys` command can be used to import credential profiles stored in ~/.aws/credentials into your active Pacu session. Keys will be imported with an alias equal to "imported-<PROFILE_NAME>".
+
+Examples:
+* `import_keys Demo` will import the "Demo" profile from ~/.aws/credentials to Pacu with the alias "imported-Demo".
+* `import_keys --all` will import all profiles that are stored in ~/.aws/credentials to Pacu.
+
 ## Other commands
 
 * `set_keys` will create a new set of AWS keys within the Pacu session and set them as the active set.
