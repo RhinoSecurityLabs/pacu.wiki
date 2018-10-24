@@ -25,4 +25,4 @@
 
 - This video goes over the process of attacking an AWS environment and includes examples of permissions enumeration, privilege escalation, enumerating EC2 instances, establishing backdoor persistence in an account, and remotely executing code as root/SYSTEM on EC2 instances.
 
-<video controls><source src="videos/3-Attack.wmv" type="video/wmv"></video>
+<video width="320" height="240" controls><source src="videos/3-Attack.wmv" type="video/wmv"></video>
