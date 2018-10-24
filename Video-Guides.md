@@ -3,7 +3,7 @@
 1. **[Video Guides](#video-guides)**
    1. [Installation and Setup](#1-installation-and-setup)
    2. [Basic Usage](#2-basic-usage)
-   3. [Attacking](#3-attacking)
+   3. [The Attack Process](#3-the-attack-process)
 
 ###
 
@@ -21,7 +21,7 @@
 
 [![Pacu Video Guide 2 on YouTube](https://img.youtube.com/vi/WKp-PmDe_xU/0.jpg)](https://www.youtube.com/watch?v=WKp-PmDe_xU)
 
-## 3. Attacking
+## 3. The Attack Process
 
 - This video goes over the process of attacking an AWS environment and includes examples of permissions enumeration, privilege escalation, enumerating EC2 instances, establishing backdoor persistence in an account, and remotely executing code as root/SYSTEM on EC2 instances.
 

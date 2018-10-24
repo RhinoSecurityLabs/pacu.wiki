@@ -10,10 +10,11 @@ Pacu is an open source AWS exploitation framework created and maintained by Rhin
 
 ## Getting Started as a User
 
-This is where you want to go if you're looking for more information on how to use Pacu. 
+This is where you want to go if you're looking for more information on how to use Pacu.
 
 * The [Installation](https://github.com/RhinoSecurityLabs/pacu/wiki/Installation) page is a plain-written, easy-to-follow guide for installing Pacu and resolving installation-related issues.
 * The [Quick Start Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Quick-Start-Guide) is intended to be a friendly introduction to using Pacu for the first time, with lots of screenshots and a few demonstrations of simple attack paths.
+* The [Video Guides](https://github.com/RhinoSecurityLabs/pacu/wiki/Video-Guides) are intended to be simple, visual guides to installing, setting up, using, and attacking with Pacu.
 * In the [Detailed User Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Detailed-Usage-Guide), you will information on Pacu's more advanced features and uses.
 * The [Module Details](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Details) page is a full listing of all the Modules that come with Pacu, complete with descriptions of what they do.
 * The [Session Logs and Other Output](https://github.com/RhinoSecurityLabs/pacu/wiki/Session-Logs-and-Other-Output) page provides an easy-to-follow explanation of what Pacu's various logs contain and where to find them.
