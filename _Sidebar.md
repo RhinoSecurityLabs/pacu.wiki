@@ -5,7 +5,6 @@
 * **User Information**
   * [Quick Start Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Quick-Start-Guide)
   * [Installation](https://github.com/RhinoSecurityLabs/pacu/wiki/Installation)
-  * [Video Guides](https://github.com/RhinoSecurityLabs/pacu/wiki/Video-Guides)
   * [Detailed User Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Detailed-Usage-Guide)
   * [Module Details](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Details)
   * [Session Logs and Output](https://github.com/RhinoSecurityLabs/pacu/wiki/Session-Logs-and-Output)
