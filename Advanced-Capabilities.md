@@ -92,6 +92,7 @@ PacuProxy command info:
 
 ## Requirements
 - An open port for PacuProxy to listen on (it defaults to port 80, but you need to ensure that the port specified is opened on your firewall and public facing).
+- Pacu must be executed as root/with sudo privileges for PacuProxy to work correctly.
 - Compromised hosts currently must have Python (version 2 or 3) installed to successfully stage them. This is something that needs to be expanded on to allow for different kinds of stagers (PowerShell-only/etc), but is not specifically planned yet.
 - The rest is covered by the basic Pacu requirements (Python3 on the PacuProxy server/requirements.txt Python libraries/etc).
 
