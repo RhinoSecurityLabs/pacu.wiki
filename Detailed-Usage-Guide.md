@@ -39,15 +39,15 @@ Pacu has integrated the AWS CLI into the list of supported commands. Any command
 Example:
 * `Pacu (Example:Example) > aws s3 ls` will run the AWS CLI command `aws s3 ls` and list available buckets in the target account.
 
-**Warning**: The AWS CLI uses a different method of authentication than Pacu. This means that the AWS CLI will **NOT** use the active Pacu keys, unless you have specifically set that up with the `aws configure` command. It is recommended to use AWS CLI profiles to handle that kind of authentication.
+<u>WARNING:</u> The AWS CLI uses a different method of authentication than Pacu. This means that the AWS CLI will **NOT** use the active Pacu keys, unless you have specifically set that up with the `aws configure` command. It is recommended to use AWS CLI profiles to handle that kind of authentication.
 
 ## Importing credentials from the AWS CLI
 
-The `import_keys` command can be used to import credential profiles stored in ~/.aws/credentials into your active Pacu session. Keys will be imported with an alias equal to "imported-<PROFILE_NAME>".
+The `import_keys` command can be used to import credential profiles stored in `~/.aws/credentials` into your active Pacu session. Keys will be imported with an alias equal to "imported-<PROFILE_NAME>".
 
 Examples:
-* `import_keys Demo` will import the "Demo" profile from ~/.aws/credentials to Pacu with the alias "imported-Demo".
-* `import_keys --all` will import all profiles that are stored in ~/.aws/credentials to Pacu.
+* `import_keys Demo` will import the "Demo" profile from `~/.aws/credentials` to Pacu with the alias "imported-Demo".
+* `import_keys --all` will import all profiles that are stored in `~/.aws/credentials` to Pacu.
 
 ## Other commands
 
