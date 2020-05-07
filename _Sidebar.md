@@ -9,7 +9,6 @@
   * [Detailed User Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Detailed-Usage-Guide)
   * [Module Details](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Details)
   * [Session Logs and Output](https://github.com/RhinoSecurityLabs/pacu/wiki/Session-Logs-and-Output)
-  * [Advanced Capabilities](https://github.com/RhinoSecurityLabs/pacu/wiki/Advanced-Capabilities)
   * [Glossary](https://github.com/RhinoSecurityLabs/pacu/wiki/Glossary)
 * **Developer Information**
   * [Module Development Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Development-Guide)
