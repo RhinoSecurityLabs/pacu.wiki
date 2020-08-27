@@ -30,6 +30,11 @@ Display what services the account uses and how much is spent. Data is pulled fro
 
 This module enumerates all CodeBuild builds and projects, with the goal of finding sensitive information in the environment variables associated with each one, like passwords, secrets, or API keys.
 
+### dynamodb__enum
+> **Enumerates DynamoDB and attempts to dump tables looking for sensitive data**
+
+This module enumerates all DynamoDBs, with the goal of finding sensitive information in the associated tables. Sensitive data will be a flag and outputted to the console and all available rows will be saved to a file in the session folder. 
+
 ### ebs__enum_volumes_snapshots
 > **Enumerates EBS volumes and snapshots and logs any without encryption.**
 
