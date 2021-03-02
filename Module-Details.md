@@ -43,7 +43,7 @@ This module will enumerate all of the Elastic Block Store volumes, snapshots, an
 ### ebs__download_snapshots
 > **Downloads EBS Snapshots for local exploring locally.**
 
-This module will use snapshots discovered when running ebs__enum_volumes_snapshots and prompt you for one to download. Snapshots will be downloaded to ./sessions/*session*/downloads/ebs/snapshots along with a Vagrantfile allowing you to mount the image in a local virtual machine. In order to mount the image you’ll first need to have [vagrant](https://www.vagrantup.com/downloads) and [virtualbox](https://www.virtualbox.org/wiki/Downloads) installed.
+This module will use snapshots discovered when running ebs__enum_volumes_snapshots and prompt you for one to download. Snapshots will be downloaded to ./sessions/[session_name]/downloads/ebs/snapshots along with a Vagrantfile allowing you to mount the image in a local virtual machine. In order to mount the image you’ll first need to have [vagrant](https://www.vagrantup.com/downloads) and [virtualbox](https://www.virtualbox.org/wiki/Downloads) installed.
 
 ### ec2__check_termination_protection
 > **Collects a list of EC2 instances without termination protection.**
