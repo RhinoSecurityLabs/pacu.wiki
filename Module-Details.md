@@ -41,7 +41,7 @@ This module enumerates all DynamoDBs, with the goal of finding sensitive informa
 This module will enumerate all of the Elastic Block Store volumes, snapshots, and snapshot permissions in the account and save the data to the current session. It will also note whether or not each volume/snapshot is encrypted, then write a list of the unencrypted volumes to `./sessions/[current_session_name]/downloads/unencrypted_ebs_volumes_[timestamp].csv` and unencrypted snapshots to `./sessions/[current_session_name]/downloads/unencrypted_ebs_snapshots_[timestamp].csv` in .CSV format.
 
 ### ebs__download_snapshots
-> **Downloads EBS Snapshots.**
+> **Downloads EBS Snapshots for local exploring locally.**
 
 This module will use snapshots discovered when running ebs__enum_volumes_snapshots and prompt you for one to download. Snapshots will be downloaded to ./sessions/<session>/downloads/ebs/snapshots along with a Vagrantfile allowing you to mount the image in a local virtual machine. In order to mount the image you’ll first need to have [vagrant](https://www.vagrantup.com/downloads) and [virtualbox](https://www.virtualbox.org/wiki/Downloads) installed.
 
