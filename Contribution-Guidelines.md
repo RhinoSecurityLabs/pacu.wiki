@@ -18,7 +18,7 @@ If you'd like to help make Pacu itself better than ever by submitting a pull req
 
 ## Dev Workflow
 
-If you want to make a PR go ahead and branch of master. While we do have other branches that are sometimes used, we'd rather keep this simple for now. So this will look something like the following.
+If you want to make a PR go ahead and branch off master. While we do have other branches that are sometimes used, we'd rather keep this simple for now. So this will look something like the following.
 
 ```
 git clone https://github.com/RhinoSecurityLabs/pacu.git
