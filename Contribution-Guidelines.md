@@ -50,9 +50,9 @@ Feel free to open a PR even if you're not finished, doing so will help us provid
 
 ## A Note on Testing
 
-Generally we don't run unit/functional tests on individual modules, while this would be a welcome addition we are more interested improving Pacu core coverage at the moment. If you make any changes here (non-module code, see next paragraph for modules) we prefer testing be added for the changed code, even if the code wasn't covered before. However don't let this stop you from opening a PR, we're happy to help with this if it's a blocker.
+Generally, we don't run unit/functional tests on individual modules, while this would be a welcome addition we are more interested in improving Pacu core coverage at the moment. If you make any changes here (non-module code, see next paragraph for modules) we prefer testing be added for the changed code, even if the code wasn't covered before. However don't let this stop you from opening a PR, we're happy to help with this if it's a blocker.
 
-For module's we rely on manual testing, this can be tedious but in general is the best option for now. If you make any changes to PR's please try to test all use cases for that module.
+For module's we rely on manual testing, which can be tedious but necessary for now. If you make any changes to PR's please try to test all use cases for that module.
 
 At some point we will likely look into mocking the AWS API for better module testing, one good option here is [moto](https://github.com/spulec/moto). If this is something you're interested in adding support for with a given module give us quick ping on the Pacu slack channel or GitHub issue so we can follow along with the progress there.
 
