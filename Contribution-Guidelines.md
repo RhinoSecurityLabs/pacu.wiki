@@ -47,7 +47,7 @@ If you browse to our [pacu](https://github.com/RhinoSecurityLabs/pacu) repo you 
 Feel free to open a PR even if you're not finished, doing so will help us provide early feedback and suggestions to the PR. If you do this just make sure to prefix the PR name with `[WIP]`.
 
 
-**A Note on Testing**
+## A Note on Testing
 
 Generally we don't run unit/functional tests on individual modules, while this would be a welcome addition we are more interested improving Pacu core coverage at the moment. If you make any changes here (non-module code, see next paragraph for modules) we prefer testing be added for the changed code, even if the code wasn't covered before. However don't let this stop you from opening a PR, we're happy to help with this if it's a blocker.
 
