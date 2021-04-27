@@ -6,28 +6,54 @@ Pacu is still in its early stages, and bug reports are essential to improving th
 
 If you'd like to help make Pacu itself better than ever by submitting a pull request, read on.
 
-## Git Flow
-**master**
+## Making pull requests
 
-This branch is sacred, and should always have functional and correct code. If you do find any issues on while testing or reviewing the `master` branch, please submit an [issue](https://github.com/RhinoSecurityLabs/pacu/issues/new).
+- Pull requests should be targeted at the *master branch*.
+- Run linting and tests.
+  - `make lint test`
+- Use a descriptive title.
+  - If the PR isn't ready to merge prefix the title with `[WIP]`.
+- Write a description, and reference related issues in the description, as applicable.
+- Respond to comments on pull requests, don't fire and forget.
 
-**dev**
+## Dev Workflow
 
-Code in the `dev` branch doesn't have to be perfect, but it should be runnable. The `dev` branch is generally where new features or bugfixes are developed and tested, either as direct commits or within feature branches based off of `dev`.
+If you want to make a PR go ahead and branch of master. While we do have other branches that are sometimes used, we'd rather keep this simple for now. So this will look something like the following.
 
-**Feature Branches**
+```
+git clone https://github.com/RhinoSecurityLabs/pacu.git
+git checkout -b feature/my-feature
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt && pip install -r requirements-dev.txt
+<any necessary changes>
+```
 
-The dividing line between a branch-worthy feature and a direct-to-dev commit is generally a common-sense decision. A substantial feature should have its own branch, where "substantial" means something that involves a lot of code, multiple commits, or a significant amount of testing.
+Then run linting/tests, make sure they pass before you commit. Docker isn't necessary here, it (hopefully) will make your life easier though.
 
-In general, developers are in charge of their own feature branch, and it's inconsiderate to push to another developer's feature branch without talking to them first. Developers self-manage their feature branches and merging is the responsibility of the developer.
+```
+make lint test
+git commit -a
+```
 
-**Hotfixes**
+After changes are committed you can fork [pacu](https://github.com/RhinoSecurityLabs/pacu) in GitHub, add the new remote to your local git (shown below), and push to your forked repo.
 
-If possible, we want to avoid commits directly to master, but sometimes there will have no choice. Breaking bugs and security vulnerabilities good examples of things that need to be patched ASAP. Applying hotfixes should be done very carefully, and should always be verified as functional _before_ the merge.
+```
+git remote add me https://github.com/<Your User Name>/pacu.git
+git push --set-upstream me
+```
+
+If you browse to our [pacu](https://github.com/RhinoSecurityLabs/pacu) repo you should see a banner at the top asking if you want to open a PR for the recently pushed branch.
+
+Feel free to open a PR even if you're not finished, doing so will help us provide early feedback and suggestions to the PR. If you do this just make sure to prefix the PR name with `[WIP]`.
+
 
 **A Note on Testing**
 
-No matter what branch code is pushed too, developers are responsible for writing runnable code. If a developer is unable to perform the necessary basic testing by themselves, they should ask for help, and follow up with testers to make sure everything is working. Feature branches are an exception. It is perfectly fine to have non-functional commits for others to review or work on, and it's only the pre-merge commit that should be tested. 
+Generally we don't run unit/functional tests on individual modules, while this would be a welcome addition we are more interested improving Pacu core coverage at the moment. If you make any changes here (non-module code, see next paragraph for modules) we prefer testing be added for the changed code, even if the code wasn't covered before. However don't let this stop you from opening a PR, we're happy to help with this if it's a blocker.
+
+For module's we rely on manual testing, this can be tedious but in general is the best option for now. If you make any changes to PR's please try to test all use cases for that module.
+
+At some point we will likely look into mocking the AWS API for better module testing, one good option here is [moto](https://github.com/spulec/moto). If this is something you're interested in adding support for with a given module give us quick ping on the Pacu slack channel or GitHub issue so we can follow along with the progress there.
 
 ## Contributing Code
 
@@ -36,13 +62,6 @@ No matter what branch code is pushed too, developers are responsible for writing
 - Use descriptive commit messages. Shorter is usually, but not always, better. Consider the [50/72 rule](https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html) when writing commit messages.
 - Pacu code should always use the BSD 3-clause license.
 
-
-## Making pull requests
-
-- Pull requests should be targeted at the *master branch*.
-- Use a descriptive title.
-- Write a description, and reference related issues in the description, as applicable.
-- Respond to comments on pull requests, don't fire and forget.
 
 # Submitting bug reports
 
