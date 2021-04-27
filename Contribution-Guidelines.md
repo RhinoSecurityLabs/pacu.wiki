@@ -54,15 +54,15 @@ Generally, we don't run unit/functional tests on individual modules, while this 
 
 For module's we rely on manual testing, which can be tedious but necessary for now. If you make any changes to PR's please try to test all use cases for that module.
 
-At some point we will likely look into mocking the AWS API for better module testing, one good option here is [moto](https://github.com/spulec/moto). If this is something you're interested in adding support for with a given module give us quick ping on the Pacu slack channel or GitHub issue so we can follow along with the progress there.
+At some point we will likely look into mocking the AWS API for better module testing, one good option here is [moto](https://github.com/spulec/moto). If this is something you're interested in adding support for with a given module give us a quick ping on the Pacu slack channel or GitHub issue so we can follow along with the progress there.
 
 ## Style
 
 In the past code style was a bit neglected, we hope to improve this going forward. To help with this please consider the following.
 
 - Python code in Pacu should generally follow Python's style conventions, favoring readability and maintainability. 
-  - [flake8](https://github.com/PyCQA/flake8), a Python syntax and style linter, is a development dependency for Pacu, and its notifications should mostly be resolved before code contributions are accepted. Use good judgment (or even a code formatter, if you like!) when making code style decisions.
-  - Currently `make lint` does not enforce checking on modules. We may make this stricter over time, but for now, for code outside Pacu core, we prefer linting be checked manually when possible. You can use `flake8 ./path/to/module` to run these checks.
+  - [flake8](https://github.com/PyCQA/flake8), a Python syntax and style linter is a development dependency for Pacu, and its notifications should mostly be resolved before code contributions are accepted. Use good judgment (or even a code formatter, if you like!) when making code style decisions.
+  - Currently, `make lint` does not enforce checking on modules. We may make this stricter over time, but for now, for code outside Pacu core, we prefer linting be checked manually when possible. You can use `flake8 ./path/to/module` to run these checks.
 - Use descriptive commit messages. Shorter is usually, but not always, better. Consider the [50/72 rule](https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html) when writing commit messages.
 - Pacu code should always use the BSD 3-clause license.
 
