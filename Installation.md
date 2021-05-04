@@ -19,15 +19,16 @@ Pacu is a relatively simple program that requires Python 3 and pip to handle any
     * `pip install -U pip`
 1. [Optional] Create a Python virtual environment to install Pacu in.
     * `mkdir pacu && cd pacu`
-    * `python3 -m venv venv && source venv/bin/activate`
-    * If you do this you'll need to run `source venv/bin/activate` in the Pacu directory whenever you want to use it.
-Alternatively if you want to make Pacu available all the time you can simply skip this step, however you'll either
-need to run the following pip command as root or ensure the pip user bin directory is included in your path (pip
-will have more instructions in the output if you install it this way and it isn't set up). 
+    * `python3 -m venv venv && source venv/bin/activate` 
 1. Install Pacu from PyPi
     * `pip install -U pacu`
-1. You should be able to run the `pacu` command now.
-    * If you are using ZSH you may need to run `rehash` first.
+
+Notes:
+* When running ZSH you may need to run `rehash` before the pacu command is made available.
+* If you create a virtual environment for pacu you'll need to run `source venv/bin/activate` in the Pacu directory
+whenever you want to use it. Alternatively if you want to make Pacu available all the time you can simply skip
+this step, however you'll eitherneed to run the following pip command as root or ensure the pip user bin directory
+is included in your path (pip will have more instructions in the output if you install it this way and it isn't set up)
 
 ### Installation from Git.
 1. Enter directory where you want to install Pacu.
