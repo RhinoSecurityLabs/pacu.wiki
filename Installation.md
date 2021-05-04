@@ -12,27 +12,37 @@
 
 Pacu is a relatively simple program that requires Python 3 and pip to handle any module dependencies.
 
-## Get Installation File 
+## Installation
 
-### Installation with Git.
+### PyPi Installation (Recommended)
+1. Make sure pip is up to date.
+    * `pip install -U pip`
+1. [Optional] Create a Python virtual environment to install Pacu in.
+    * `mkdir pacu && python3 -m venv venv && source venv/bin/activate`
+    * If you do this you'll need to run `source venv/bin/activate` in the Pacu directory whenever you want to use it.
+Alternatively if you want to make Pacu available all the time you can simply skip this step, however you'll either
+need to run the following pip command as root or ensure the pip user bin directory is included in your path (pip
+will have more instructions in the output if you install it this way and it isn't set up). 
+1. Install Pacu from PyPi
+    * `pip install -U pacu`
+1. You should be able to run the `pacu` command now.
+    * If you are using ZSH you may need to run `rehash` first.
+
+### Installation from Git.
 1. Enter directory where you want to install Pacu.
-1. Enter `git clone https://github.com/RhinoSecurityLabs/pacu.git`
-1. Pacu will automatically be downloaded and installed to the current directory. 
+1. Run `git clone https://github.com/RhinoSecurityLabs/pacu.git`
+1. Install pip dependencies.
+    * `cd pacu && pip install -r requirements.txt`
+1. You should be able to run `./cli.py` to start pacu.
 
 ### Installation without Git
 
 1. Download the source as a zip file from [https://github.com/RhinoSecurityLabs/pacu](https://github.com/RhinoSecurityLabs/pacu), and extract to `./pacu`.
-2. Enter the `./pacu` directory (the one with `pacu.py` in it.)
-3. Pacu should now be installed.
+    * `curl "$(curl https://api.github.com/repos/RhinoSecurityLabs/pacu/releases/latest|grep zipball_url|awk '{print $2}'|tr -d '",') > pacu.zip`
+    * `mv RhinoSecurityLabs-pacu-7676225 pacu && cd pacu`
+1. Install pip dependencies.
+    * `cd pacu && pip install -r requirements.txt`
+1. You should be able to run `./cli.py` to start pacu.
 
-## Install Script
-
-1. Navigate to the same directory as `pacu.py`
-2. Enter in the command `./install.sh`
-
-## Start Pacu
-
-1. Navigate to the same directory as `pacu.py`
-2. Enter in the command `python pacu.py`
-3. Pacu should now be installed and running properly  
-   - For further instructions, refer to the [Quick Start Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Quick-Start-Guide)
+## More Info
+For further instructions, refer to the [Quick Start Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Quick-Start-Guide)
