@@ -18,7 +18,8 @@ Pacu is a relatively simple program that requires Python 3 and pip to handle any
 1. Make sure pip is up to date.
     * `pip install -U pip`
 1. [Optional] Create a Python virtual environment to install Pacu in.
-    * `mkdir pacu && python3 -m venv venv && source venv/bin/activate`
+    * `mkdir pacu && cd pacu`
+    * `python3 -m venv venv && source venv/bin/activate`
     * If you do this you'll need to run `source venv/bin/activate` in the Pacu directory whenever you want to use it.
 Alternatively if you want to make Pacu available all the time you can simply skip this step, however you'll either
 need to run the following pip command as root or ensure the pip user bin directory is included in your path (pip
