@@ -4,10 +4,6 @@ Pacu is an open source AWS exploitation framework created and maintained by Rhin
 
 # Navigating the Wiki
 
-## Pre-Requisite Knowledge
-* [AWS Basics and Security](https://github.com/RhinoSecurityLabs/pacu/wiki/AWS-Basics-and-Security) contains information users to help users understand the basics of AWS with a focus on AWS security.
-* [AWS Penetration Testing](https://github.com/RhinoSecurityLabs/pacu/wiki/AWS-Penetration-Testing) contains information about AWS security concepts and attack methodologies to help Penetration Testers better analyze AWS environments.
-
 ## Getting Started as a User
 
 This is where you want to go if you're looking for more information on how to use Pacu.
