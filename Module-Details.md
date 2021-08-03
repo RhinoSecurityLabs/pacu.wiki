@@ -104,6 +104,8 @@ This module will scan for permission misconfigurations to see where privilege es
 <u>WARNING:</u> Due to the implementation in IAM policies, this module has a difficult time parsing "NotActions". If your user has any NotActions associated with them, it is recommended to manually verify the results of this module. NotActions are noted with a "!" preceding the action when viewing the results of the "whoami" command.  The documentation on NotActions can be [read here](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html).
 
 ### cfn__resource_injection
+> **Resource Injection in CloudFormation Templates.**
+
 Given an S3 bucket used for storing CloudFormation templates to be deployed this module will set up the S3 bucket notifications to trigger a lambda in another account when these templates are uploaded. This lambda will then inject an IAM admin role into the template, assuming this modification happens before the template is deployed, the user deploying is an admin, as well as deploys with the CAPABILITY_IAM permission (this more than likely the case) our IAM role will be deployed with the rest of the resources.
 
 Currently, it takes just under a second for templates to be updated so this module will be most effective against deployment processes that have some delay between the upload and deploy steps. The CloudFormation console wizard is a good target for this, however, there may be other cases that work here as well.
