@@ -21,7 +21,7 @@ credentials needed for this module, these are described below.
 
 This module is designed to make use of a secondary account where you have full access. This is where the
 lambda is deployed and it eliminates the need to have the permissions necessary in the target account to
-run lambda deploys. The credentials for this account should be specified with the '--attacker-key' argument.
+run lambda deploys. The credentials for this account should be specified with the `--attacker-key` argument.
 
 The `--s3-access-key` should have GetObject, PutObject, PutBucketNotification, and GetBucketNotification
 permissions to the targeted S3 bucket. This credential will be used to set up notifications on the targeted
