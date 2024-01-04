@@ -3,7 +3,6 @@
   * [Creating AWS Keys](https://github.com/RhinoSecurityLabs/pacu/wiki/Creating-AWS-Keys)
 * **User Information**
   * [Installation](https://github.com/RhinoSecurityLabs/pacu/wiki/Installation)
-  * [Video Guides](https://github.com/RhinoSecurityLabs/pacu/wiki/Video-Guides)
   * [Detailed User Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Detailed-Usage-Guide)
   * [Module Details](https://github.com/RhinoSecurityLabs/pacu/wiki/Module-Details)
   * [Session Logs and Output](https://github.com/RhinoSecurityLabs/pacu/wiki/Session-Logs-and-Output)
