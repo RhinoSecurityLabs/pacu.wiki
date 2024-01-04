@@ -1,6 +1,3 @@
-### Agent
-* Coming soon!
-
 ### Keys
 * The AWS access key pair used for authenticating with the AWS API. These include an access key ID, a secret access key, and (possibly) a session token.  
 
