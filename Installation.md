@@ -45,6 +45,3 @@ is included in your path (pip will have more instructions in the output if you i
 1. Install pip dependencies.
     * `cd pacu && pip install -r requirements.txt`
 1. You should be able to run `./cli.py` to start pacu.
-
-## More Info
-For further instructions, refer to the [Quick Start Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Quick-Start-Guide)
