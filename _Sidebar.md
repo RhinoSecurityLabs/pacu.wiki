@@ -2,7 +2,6 @@
 * [AWS Basics and Security](https://github.com/RhinoSecurityLabs/pacu/wiki/AWS-Basics-and-Security)
   * [Creating AWS Keys](https://github.com/RhinoSecurityLabs/pacu/wiki/Creating-AWS-Keys)
 * **User Information**
-  * [Quick Start Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Quick-Start-Guide)
   * [Installation](https://github.com/RhinoSecurityLabs/pacu/wiki/Installation)
   * [Video Guides](https://github.com/RhinoSecurityLabs/pacu/wiki/Video-Guides)
   * [Detailed User Guide](https://github.com/RhinoSecurityLabs/pacu/wiki/Detailed-Usage-Guide)
